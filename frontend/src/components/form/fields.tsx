@@ -77,7 +77,7 @@ export function DateInput({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       aria-invalid={invalid || undefined}
-      className={`${inputBase} font-mono [color-scheme:dark] ${invalid ? "border-sell/60" : ""}`}
+      className={`${inputBase} font-mono ${invalid ? "border-sell/60" : ""}`}
     />
   );
 }
