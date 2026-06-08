@@ -37,3 +37,7 @@ packages = ["app"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = [
+    # Third-party: Starlette's TestClient deprecation notice about httpx — not our code.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated.*",
+]
