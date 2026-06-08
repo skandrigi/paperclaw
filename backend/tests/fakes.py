@@ -43,3 +43,17 @@ class DictMarketDataClient:
 
     def get_news(self, symbol: str, start: date, end: date) -> list[NewsArticle]:
         return [a for a in self._news.get(symbol, []) if start <= a.timestamp.date() <= end]
+
+
+class LeakyMarketDataClient(DictMarketDataClient):
+    """A misbehaving client that ignores the requested window and returns everything it has.
+
+    Simulates a vendor returning out-of-range rows, so the AsOfMarketView guard (not the
+    request window) is what must catch future-dated data.
+    """
+
+    def get_daily_bars(self, symbol: str, start: date, end: date) -> list[Bar]:
+        return list(self._bars.get(symbol, []))
+
+    def get_news(self, symbol: str, start: date, end: date) -> list[NewsArticle]:
+        return list(self._news.get(symbol, []))

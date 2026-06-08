@@ -18,8 +18,8 @@
     --line-strong: 52 59 68;
 
     --fg: 230 232 235; /* primary text */
-    --muted: 155 163 173; /* secondary */
-    --faint: 104 112 120; /* tertiary / disabled */
+    --muted: 155 163 173; /* secondary — 7.6:1 on bg */
+    --faint: 118 126 135; /* tertiary — 4.7:1 on bg (AA) */
 
     --accent: 224 163 62; /* amber #E0A33E */
     --accent-soft: 224 163 62;
@@ -39,8 +39,8 @@
     --line-strong: 209 213 219;
 
     --fg: 23 27 33;
-    --muted: 90 99 110;
-    --faint: 140 148 158;
+    --muted: 90 99 110; /* 5.8:1 on bg */
+    --faint: 107 114 123; /* 4.6:1 on bg (AA) */
 
     --accent: 176 120 20; /* darker amber for contrast on light */
     --accent-soft: 176 120 20;
@@ -72,6 +72,18 @@
   ::selection {
     background-color: rgb(var(--accent) / 0.28);
     color: rgb(var(--fg));
+  }
+
+  /* Reduced motion: collapse animations/transitions to a static state. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   /* Subtle, calm scrollbars. */

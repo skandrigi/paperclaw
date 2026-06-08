@@ -19,7 +19,7 @@ export default function RunsPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-5xl px-8 py-10">
+    <div className="mx-auto max-w-5xl px-5 py-10 md:px-8">
       <header className="flex items-end justify-between gap-4 border-b border-line pb-5">
         <div>
           <h1 className="text-lg font-semibold tracking-tight text-fg">Runs</h1>
@@ -51,11 +51,11 @@ export default function RunsPage() {
             <li key={r.run_id}>
               <Link
                 href={`/runs/${r.run_id}`}
-                className="flex items-center justify-between gap-4 py-3.5 transition-colors hover:bg-surface/60"
+                className="flex items-center justify-between gap-4 rounded px-2 py-3.5 transition-colors hover:bg-surface focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
               >
                 <div className="min-w-0">
                   <div className="truncate text-sm text-fg">{r.name}</div>
-                  <div className="mt-0.5 font-mono text-2xs text-faint">
+                  <div className="mt-0.5 truncate font-mono text-2xs text-faint">
                     {r.run_id}
                   </div>
                 </div>
