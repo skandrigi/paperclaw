@@ -22,7 +22,14 @@ export default function RunsPage() {
     <div className="mx-auto max-w-5xl px-5 py-10 md:px-8">
       <header className="flex items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <h1 className="text-lg font-semibold tracking-tight text-fg">Runs</h1>
+          <h1 className="text-lg font-semibold tracking-tight text-fg">
+            Runs
+            {runs && (
+              <span className="ml-2 font-mono text-sm font-normal text-faint tnum">
+                {runs.length}
+              </span>
+            )}
+          </h1>
           <p className="mt-1 text-sm text-muted">
             Backtest runs and their status.
           </p>
@@ -45,7 +52,19 @@ export default function RunsPage() {
         <p className="mt-6 text-sm text-faint">Loading runs…</p>
       )}
 
-      {runs && (
+      {runs && runs.length === 0 && (
+        <div className="mt-10 flex flex-col items-center gap-3 rounded border border-dashed border-line py-16 text-center">
+          <p className="text-sm text-muted">No runs yet.</p>
+          <Link
+            href="/runs/new"
+            className="text-sm text-accent transition-opacity hover:opacity-80"
+          >
+            Configure your first backtest →
+          </Link>
+        </div>
+      )}
+
+      {runs && runs.length > 0 && (
         <ul className="mt-2 divide-y divide-line">
           {runs.map((r) => (
             <li key={r.run_id}>
