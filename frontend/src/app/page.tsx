@@ -1,56 +1,70 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api, type StrategyInfo } from "@/lib/api/client";
+import Link from "next/link";
+import { api, type RunSummary } from "@/lib/api";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 
-export default function Home() {
-  const [strategies, setStrategies] = useState<StrategyInfo[] | null>(null);
+export default function RunsPage() {
+  const [runs, setRuns] = useState<RunSummary[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     api
-      .listStrategies()
-      .then(setStrategies)
+      .listRuns()
+      .then(setRuns)
       .catch((e: unknown) =>
         setError(e instanceof Error ? e.message : String(e)),
       );
   }, []);
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-12">
-      <h1 className="text-2xl font-semibold">Paperclaw</h1>
-      <p className="mt-1 text-sm text-neutral-500">
-        Multi-agent paper-trading backtest simulator
-      </p>
-
-      <h2 className="mt-8 text-lg font-medium">Strategies</h2>
+    <div className="mx-auto max-w-5xl px-8 py-10">
+      <header className="flex items-end justify-between gap-4 border-b border-line pb-5">
+        <div>
+          <h1 className="text-lg font-semibold tracking-tight text-fg">Runs</h1>
+          <p className="mt-1 text-sm text-muted">
+            Backtest runs and their status.
+          </p>
+        </div>
+        <Link
+          href="/runs/new"
+          className="inline-flex items-center gap-1.5 rounded border border-line bg-raised px-3 py-1.5 text-sm text-fg transition-colors hover:border-line-strong"
+        >
+          <span className="text-accent">+</span> New run
+        </Link>
+      </header>
 
       {error && (
-        <p className="mt-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-          Failed to load strategies: {error}
+        <p className="mt-6 rounded border border-sell/30 bg-sell/5 px-4 py-3 text-sm text-sell">
+          Failed to load runs: {error}
         </p>
       )}
 
-      {!error && strategies === null && (
-        <p className="mt-4 text-sm text-neutral-500">Loading…</p>
+      {!error && runs === null && (
+        <p className="mt-6 text-sm text-faint">Loading runs…</p>
       )}
 
-      {strategies && (
-        <ul className="mt-4 space-y-3">
-          {strategies.map((s) => (
-            <li
-              key={s.type}
-              className="rounded-lg border border-neutral-200 bg-white p-4"
-            >
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-medium">{s.name}</span>
-                <code className="text-xs text-neutral-500">{s.type}</code>
-              </div>
-              <p className="mt-1 text-sm text-neutral-600">{s.description}</p>
+      {runs && (
+        <ul className="mt-2 divide-y divide-line">
+          {runs.map((r) => (
+            <li key={r.run_id}>
+              <Link
+                href={`/runs/${r.run_id}`}
+                className="flex items-center justify-between gap-4 py-3.5 transition-colors hover:bg-surface/60"
+              >
+                <div className="min-w-0">
+                  <div className="truncate text-sm text-fg">{r.name}</div>
+                  <div className="mt-0.5 font-mono text-2xs text-faint">
+                    {r.run_id}
+                  </div>
+                </div>
+                <StatusBadge status={r.status} />
+              </Link>
             </li>
           ))}
         </ul>
       )}
-    </main>
+    </div>
   );
 }
