@@ -1,15 +1,30 @@
 [project]
 name = "paperclaw-backend"
 version = "0.1.0"
-description = "Paperclaw backend — FastAPI stub for the multi-agent backtest simulator."
+description = "Paperclaw backend — FastAPI multi-agent backtest simulator (v1)."
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",
     "pydantic>=2.6",
     "pydantic-settings>=2.2",
-    # Later phases add: alpaca-py (data + paper trading), anthropic (agents),
-    # sqlalchemy + psycopg (Postgres). Not needed for the stub phase.
+    # Persistence
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.1",
+    # Market data + news (no live trading in backtest)
+    "alpaca-py>=0.20",
+    "pandas>=2.1",
+    "numpy>=1.26",
+    # Local LLM advisor agents (Ollama; no external LLM API)
+    "ollama>=0.3",
+    # HTTP client used by FastAPI's TestClient and elsewhere
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
 ]
 
 [build-system]
@@ -18,3 +33,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

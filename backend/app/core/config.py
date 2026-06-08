@@ -1,8 +1,12 @@
 """Environment configuration, read once at startup.
 
-All settings come from environment variables (see .env.example). Nothing here reaches
-out to Alpaca, Anthropic, or Postgres yet — that lands in later phases. This module just
+All settings come from environment variables (see the root .env / .env.example). This module
 centralizes config so the rest of the code never calls os.getenv directly.
+
+NOTE: v1 advisor agents run on a LOCAL LLM via Ollama — no Anthropic / external LLM API key
+is used anywhere. The Ollama settings below default to a local install, so no .env entry is
+required to run. (The root .env.example still lists ANTHROPIC_API_KEY and lacks OLLAMA_*; that
+is a root file this instance does not edit — flag it for a coordinated update.)
 """
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -11,16 +15,19 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    # Alpaca (market data + paper trading) — used in later phases.
+    # Alpaca (market data + news). No live trading calls are made in backtest mode.
     apca_api_key_id: str = ""
     apca_api_secret_key: str = ""
     apca_api_base_url: str = "https://paper-api.alpaca.markets"
 
-    # Anthropic (LLM advisor agents) — used in later phases.
-    anthropic_api_key: str = ""
-
-    # Postgres — used in later phases.
+    # Postgres (SQLAlchemy). The "postgresql://" scheme is normalized to psycopg v3 at
+    # engine-creation time (see app/db/session.py).
     database_url: str = "postgresql://paperclaw:paperclaw@postgres:5432/paperclaw"
+
+    # Local LLM (Ollama) for advisor agents. Defaults target a local install so the agents
+    # run offline with no API key. Pull the model first: `ollama pull llama3.1:8b`.
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "llama3.1:8b"
 
 
 settings = Settings()

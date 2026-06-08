@@ -50,7 +50,12 @@ async function post<TBody, TResp>(path: string, body: TBody): Promise<TResp> {
   return (await res.json()) as TResp;
 }
 
-export const api = {
+/**
+ * The real backend implementation. Selected by `./index` when
+ * NEXT_PUBLIC_USE_MOCKS is off. Components never import this directly — they
+ * import the switched `api` from `@/lib/api`.
+ */
+export const realApi = {
   listStrategies: () => get<StrategyInfo[]>("/strategies"),
   createRun: (config: RunConfigCreate) =>
     post<RunConfigCreate, RunCreated>("/runs", config),
@@ -61,3 +66,6 @@ export const api = {
   getRunLedger: (runId: string, query?: { date?: string; symbol?: string }) =>
     get<LedgerEntry[]>(`/runs/${runId}/ledger`, query),
 };
+
+/** The API surface every component depends on; mocks must conform to it. */
+export type Api = typeof realApi;

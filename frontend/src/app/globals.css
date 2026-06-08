@@ -1,3 +1,92 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+ * Paperclaw design tokens — "terminal-quant, calm".
+ * Channels are space-separated RGB so Tailwind can apply alpha (rgb(var(--x) / <alpha>)).
+ * Theme = a class on <html> ("dark" | "light"); every token is redefined per theme.
+ */
+
+@layer base {
+  :root,
+  .dark {
+    --bg: 11 13 16; /* #0B0D10 */
+    --surface: 20 23 28; /* #14171C */
+    --raised: 26 30 36; /* #1A1E24 */
+    --line: 36 41 48; /* hairline */
+    --line-strong: 52 59 68;
+
+    --fg: 230 232 235; /* primary text */
+    --muted: 155 163 173; /* secondary */
+    --faint: 104 112 120; /* tertiary / disabled */
+
+    --accent: 224 163 62; /* amber #E0A33E */
+    --accent-soft: 224 163 62;
+
+    --buy: 70 185 138; /* desaturated teal-green */
+    --sell: 229 96 77; /* calm red */
+    --hold: 155 163 173; /* neutral */
+
+    color-scheme: dark;
+  }
+
+  .light {
+    --bg: 249 250 251;
+    --surface: 255 255 255;
+    --raised: 255 255 255;
+    --line: 228 231 236;
+    --line-strong: 209 213 219;
+
+    --fg: 23 27 33;
+    --muted: 90 99 110;
+    --faint: 140 148 158;
+
+    --accent: 176 120 20; /* darker amber for contrast on light */
+    --accent-soft: 176 120 20;
+
+    --buy: 22 145 100;
+    --sell: 200 60 45;
+    --hold: 90 99 110;
+
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--fg));
+    font-feature-settings: "cv05" 1, "ss01" 1;
+  }
+
+  /* All numerals/dates/symbols use the mono face with aligned figures. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  ::selection {
+    background-color: rgb(var(--accent) / 0.28);
+    color: rgb(var(--fg));
+  }
+
+  /* Subtle, calm scrollbars. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--line-strong)) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgb(var(--line-strong));
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
