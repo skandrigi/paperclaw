@@ -43,11 +43,17 @@ export function EquityChart({ data }: { data: EquityPoint[] }) {
   const faint = `rgb(${useToken("--faint")})`;
 
   const baseline = data[0]?.equity;
+  const first = data[0];
+  const last = data[data.length - 1];
+  const summary =
+    first && last
+      ? `Equity curve from ${money(first.equity)} on ${longDate(first.date)} to ${money(last.equity)} on ${longDate(last.date)}.`
+      : "Equity curve.";
 
   return (
-    <div className="h-[320px] w-full">
+    <div className="h-[320px] w-full" role="img" aria-label={summary}>
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 8 }}>
+        <AreaChart data={data} margin={{ top: 8, right: 18, bottom: 0, left: 8 }}>
           <defs>
             <linearGradient id="equityFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={accent} stopOpacity={0.16} />
@@ -70,6 +76,8 @@ export function EquityChart({ data }: { data: EquityPoint[] }) {
             tickLine={false}
             axisLine={{ stroke: line }}
             minTickGap={48}
+            interval="preserveStartEnd"
+            padding={{ right: 12 }}
           />
           <YAxis
             tickFormatter={(v: number) => money(v, { compact: true })}

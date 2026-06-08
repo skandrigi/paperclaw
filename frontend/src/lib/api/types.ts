@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/strategies/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Translate a plain-English description into a validated, declarative strategy spec using a local model. The model only FILLS the fixed StrategySpec schema (constrained to the allowed enums and value ranges); no model-generated code is ever executed. This endpoint generates and validates a spec but does NOT run a backtest — feed the returned spec into StrategyConfig.params with type "nl_generated" to run it through the normal flow. */
+        post: operations["generateStrategy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/runs": {
         parameters: {
             query?: never;
@@ -115,6 +132,21 @@ export interface components {
         /** @enum {string} */
         DecisionSide: "buy" | "sell" | "hold";
         /**
+         * @description A market-data primitive a declarative strategy condition can read.
+         * @enum {string}
+         */
+        Indicator: "sma" | "ema" | "rsi" | "price" | "volume";
+        /**
+         * @description How a condition compares its indicator to its threshold. gt/lt are point-in-time; cross_above/cross_below compare the prior bar to the current one for an edge.
+         * @enum {string}
+         */
+        ConditionOperator: "gt" | "lt" | "cross_above" | "cross_below";
+        /**
+         * @description Whether all conditions must hold (AND) or any one suffices (OR).
+         * @enum {string}
+         */
+        CombineMode: "all" | "any";
+        /**
          * @example {
          *       "detail": "Run not found"
          *     }
@@ -133,11 +165,49 @@ export interface components {
          */
         StrategyConfig: {
             /** @enum {string} */
-            type: "ma_crossover" | "rsi_reversion" | "buy_hold";
-            /** @description Strategy-specific parameters; shape is described by StrategyInfo.param_schema. */
+            type: "ma_crossover" | "rsi_reversion" | "buy_hold" | "nl_generated";
+            /** @description Strategy-specific parameters; shape is described by StrategyInfo.param_schema. For type "nl_generated", params is a StrategySpec (a declarative, model-filled spec that the engine interprets deterministically). */
             params: {
                 [key: string]: unknown;
             };
+        };
+        /**
+         * @description One declarative predicate over an as-of indicator. The engine evaluates it deterministically against market data; it is never compiled or executed as code.
+         * @example {
+         *       "indicator": "rsi",
+         *       "period": 14,
+         *       "operator": "lt",
+         *       "threshold": 30
+         *     }
+         */
+        StrategyCondition: {
+            indicator: components["schemas"]["Indicator"];
+            /** @description Lookback period for the indicator (e.g. SMA length). Omitted for price/volume. */
+            period?: number | null;
+            operator: components["schemas"]["ConditionOperator"];
+            threshold: number;
+        };
+        /**
+         * @description A declarative, model-fillable strategy. The natural-language generator only FILLS this fixed schema (constrained to allowed enums and value ranges); the engine interprets it deterministically to emit trade proposals. No model-generated code is ever executed.
+         * @example {
+         *       "conditions": [
+         *         {
+         *           "indicator": "rsi",
+         *           "period": 14,
+         *           "operator": "lt",
+         *           "threshold": 30
+         *         }
+         *       ],
+         *       "combine": "all",
+         *       "side": "buy",
+         *       "target_weight": 0.2
+         *     }
+         */
+        StrategySpec: {
+            conditions: components["schemas"]["StrategyCondition"][];
+            combine: components["schemas"]["CombineMode"];
+            side: components["schemas"]["Side"];
+            target_weight: number;
         };
         /**
          * @example {
@@ -474,6 +544,47 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /**
+         * @example {
+         *       "description": "Buy when the 14-day RSI drops below 30.",
+         *       "universe": [
+         *         "AAPL",
+         *         "MSFT"
+         *       ]
+         *     }
+         */
+        StrategyGenerateRequest: {
+            /** @description Plain-English description of the desired trading strategy. */
+            description: string;
+            /** @description Optional tickers the description refers to; context only, not required. */
+            universe?: string[] | null;
+        };
+        /**
+         * @description A validated declarative strategy produced from a description. Feed `spec` into StrategyConfig.params with type "nl_generated" to run it through the normal flow.
+         * @example {
+         *       "name": "RSI oversold entry",
+         *       "type": "nl_generated",
+         *       "spec": {
+         *         "conditions": [
+         *           {
+         *             "indicator": "rsi",
+         *             "period": 14,
+         *             "operator": "lt",
+         *             "threshold": 30
+         *           }
+         *         ],
+         *         "combine": "all",
+         *         "side": "buy",
+         *         "target_weight": 0.2
+         *       }
+         *     }
+         */
+        GeneratedStrategy: {
+            name: string;
+            /** @constant */
+            type: "nl_generated";
+            spec: components["schemas"]["StrategySpec"];
+        };
     };
     responses: {
         /** @description Resource not found. */
@@ -511,6 +622,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StrategyInfo"][];
+                };
+            };
+        };
+    };
+    generateStrategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StrategyGenerateRequest"];
+            };
+        };
+        responses: {
+            /** @description A validated generated strategy. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GeneratedStrategy"];
+                };
+            };
+            /** @description The description could not be turned into a valid strategy spec. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
                 };
             };
         };

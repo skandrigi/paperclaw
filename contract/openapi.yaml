@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Paperclaw API
-  version: 0.1.0
+  version: 0.2.0
   description: >
     Multi-agent paper-trading backtest simulator. This spec is the single source of truth
     for the API. Backend pydantic models and the frontend's generated TypeScript types both
@@ -33,6 +33,36 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/StrategyInfo"
+
+  /strategies/generate:
+    post:
+      tags: [strategies]
+      operationId: generateStrategy
+      summary: >
+        Translate a plain-English description into a validated, declarative strategy spec using
+        a local model. The model only FILLS the fixed StrategySpec schema (constrained to the
+        allowed enums and value ranges); no model-generated code is ever executed. This endpoint
+        generates and validates a spec but does NOT run a backtest — feed the returned spec into
+        StrategyConfig.params with type "nl_generated" to run it through the normal flow.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StrategyGenerateRequest"
+      responses:
+        "200":
+          description: A validated generated strategy.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeneratedStrategy"
+        "422":
+          description: The description could not be turned into a valid strategy spec.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 
   /runs:
     post:
@@ -184,6 +214,23 @@ components:
       type: string
       enum: [buy, sell, hold]
 
+    Indicator:
+      type: string
+      description: A market-data primitive a declarative strategy condition can read.
+      enum: [sma, ema, rsi, price, volume]
+
+    ConditionOperator:
+      type: string
+      description: >
+        How a condition compares its indicator to its threshold. gt/lt are point-in-time;
+        cross_above/cross_below compare the prior bar to the current one for an edge.
+      enum: [gt, lt, cross_above, cross_below]
+
+    CombineMode:
+      type: string
+      description: Whether all conditions must hold (AND) or any one suffices (OR).
+      enum: [all, any]
+
     Error:
       type: object
       additionalProperties: false
@@ -203,14 +250,70 @@ components:
       properties:
         type:
           type: string
-          enum: [ma_crossover, rsi_reversion, buy_hold]
+          enum: [ma_crossover, rsi_reversion, buy_hold, nl_generated]
         params:
           type: object
           additionalProperties: true
-          description: Strategy-specific parameters; shape is described by StrategyInfo.param_schema.
+          description: >
+            Strategy-specific parameters; shape is described by StrategyInfo.param_schema. For
+            type "nl_generated", params is a StrategySpec (a declarative, model-filled spec that
+            the engine interprets deterministically).
       example:
         type: ma_crossover
         params: { fast: 20, slow: 50 }
+
+    StrategyCondition:
+      description: >
+        One declarative predicate over an as-of indicator. The engine evaluates it
+        deterministically against market data; it is never compiled or executed as code.
+      type: object
+      additionalProperties: false
+      required: [indicator, operator, threshold]
+      properties:
+        indicator:
+          $ref: "#/components/schemas/Indicator"
+        period:
+          description: Lookback period for the indicator (e.g. SMA length). Omitted for price/volume.
+          type: [integer, "null"]
+          minimum: 1
+        operator:
+          $ref: "#/components/schemas/ConditionOperator"
+        threshold:
+          type: number
+      example:
+        indicator: rsi
+        period: 14
+        operator: lt
+        threshold: 30
+
+    StrategySpec:
+      description: >
+        A declarative, model-fillable strategy. The natural-language generator only FILLS this
+        fixed schema (constrained to allowed enums and value ranges); the engine interprets it
+        deterministically to emit trade proposals. No model-generated code is ever executed.
+      type: object
+      additionalProperties: false
+      required: [conditions, combine, side, target_weight]
+      properties:
+        conditions:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/StrategyCondition"
+        combine:
+          $ref: "#/components/schemas/CombineMode"
+        side:
+          $ref: "#/components/schemas/Side"
+        target_weight:
+          type: number
+          minimum: 0
+          maximum: 1
+      example:
+        conditions:
+          - { indicator: rsi, period: 14, operator: lt, threshold: 30 }
+        combine: all
+        side: buy
+        target_weight: 0.2
 
     AggregatorConfig:
       type: object
@@ -652,3 +755,47 @@ components:
           properties:
             fast: { type: integer, default: 20 }
             slow: { type: integer, default: 50 }
+
+    # ----- natural-language strategy generation -----
+
+    StrategyGenerateRequest:
+      type: object
+      additionalProperties: false
+      required: [description]
+      properties:
+        description:
+          type: string
+          description: Plain-English description of the desired trading strategy.
+        universe:
+          description: Optional tickers the description refers to; context only, not required.
+          type: [array, "null"]
+          items:
+            type: string
+      example:
+        description: Buy when the 14-day RSI drops below 30.
+        universe: [AAPL, MSFT]
+
+    GeneratedStrategy:
+      description: >
+        A validated declarative strategy produced from a description. Feed `spec` into
+        StrategyConfig.params with type "nl_generated" to run it through the normal flow.
+      type: object
+      additionalProperties: false
+      required: [name, type, spec]
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          const: nl_generated
+        spec:
+          $ref: "#/components/schemas/StrategySpec"
+      example:
+        name: RSI oversold entry
+        type: nl_generated
+        spec:
+          conditions:
+            - { indicator: rsi, period: 14, operator: lt, threshold: 30 }
+          combine: all
+          side: buy
+          target_weight: 0.2

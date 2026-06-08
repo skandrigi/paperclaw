@@ -43,6 +43,15 @@ class Portfolio:
             # Long-only: a fully-closed position is removed (avg cost no longer meaningful).
             self.positions.pop(symbol, None)
 
+    def load_snapshot(self, snapshot: PortfolioSnapshot) -> None:
+        """Reset live state to a recorded snapshot. Used when replaying an already-ledgered
+        cycle (idempotent resume): rebuild state without re-applying the fill."""
+        self.cash = snapshot.cash
+        self.positions = {
+            symbol: _Pos(qty=pos.qty, avg_price=pos.avg_price)
+            for symbol, pos in snapshot.positions.items()
+        }
+
     def equity(self, prices: dict[str, float]) -> float:
         """Cash plus the marked value of held positions (falls back to cost if unpriced)."""
         total = self.cash
@@ -51,11 +60,13 @@ class Portfolio:
         return total
 
     def snapshot(self, prices: dict[str, float]) -> PortfolioSnapshot:
+        # Exact values (no rounding): a snapshot must round-trip through the ledger so an
+        # idempotent re-run rebuilds identical state (see Portfolio.load_snapshot).
         return PortfolioSnapshot(
-            cash=round(self.cash, 6),
-            equity=round(self.equity(prices), 6),
+            cash=self.cash,
+            equity=self.equity(prices),
             positions={
-                symbol: Position(qty=pos.qty, avg_price=round(pos.avg_price, 6))
+                symbol: Position(qty=pos.qty, avg_price=pos.avg_price)
                 for symbol, pos in self.positions.items()
             },
         )

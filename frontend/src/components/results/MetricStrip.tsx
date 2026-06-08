@@ -29,9 +29,12 @@ export function MetricStrip({ metrics }: { metrics: Metrics }) {
   ];
 
   return (
-    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
+    <dl className="flex flex-wrap overflow-hidden rounded border border-line">
       {cells.map((c) => (
-        <div key={c.label} className="flex flex-col gap-1 bg-bg px-4 py-3.5">
+        <div
+          key={c.label}
+          className="-ml-px -mt-px flex min-w-[140px] flex-1 flex-col gap-1 border-l border-t border-line px-4 py-3.5"
+        >
           <dt className="text-2xs uppercase tracking-wide text-faint">
             {c.label}
           </dt>

@@ -126,11 +126,11 @@ const RUN_SEEDS: RunSeed[] = [
   },
   {
     id: "7a1d9c44-5b62-4f0e-8a3d-2c6e7f81b903",
-    name: "RSI reversion — tech",
+    name: "RSI reversion · tech",
     status: "done",
     seed: 29,
     config: {
-      name: "RSI reversion — tech",
+      name: "RSI reversion · tech",
       mode: "backtest",
       universe: TECH,
       start_date: "2022-06-01",
@@ -167,11 +167,11 @@ const RUN_SEEDS: RunSeed[] = [
   },
   {
     id: "c41a0b77-3e2f-4d18-9a6c-5b8e9f10d234",
-    name: "MA crossover — wide universe",
+    name: "MA crossover · wide universe",
     status: "queued",
     seed: 41,
     config: {
-      name: "MA crossover — wide universe",
+      name: "MA crossover · wide universe",
       mode: "backtest",
       universe: WIDE,
       start_date: "2021-01-04",
@@ -189,11 +189,11 @@ const RUN_SEEDS: RunSeed[] = [
   },
   {
     id: "d9f2e3b0-6c81-4a47-83d5-7e1c2a3b4c56",
-    name: "RSI reversion — aggressive",
+    name: "RSI reversion · aggressive",
     status: "error",
     seed: 99,
     config: {
-      name: "RSI reversion — aggressive",
+      name: "RSI reversion · aggressive",
       mode: "backtest",
       universe: TECH,
       start_date: "2023-01-03",
@@ -240,8 +240,8 @@ function buildEquityCurve(
   const endTime = new Date(end + "T00:00:00Z").getTime();
   while (new Date(cursor + "T00:00:00Z").getTime() <= endTime) {
     if (!isWeekend(cursor)) {
-      // geometric random walk with mild drift + occasional shocks
-      const shock = rand() < 0.04 ? (rand() - 0.7) * vol * 6 : 0;
+      // geometric random walk with mild drift + occasional symmetric shocks
+      const shock = rand() < 0.025 ? (rand() - 0.5) * vol * 5 : 0;
       const ret = drift + (rand() - 0.5) * vol + shock;
       equity = Math.max(equity * (1 + ret), startingCapital * 0.4);
       points.push({ date: cursor, equity: round(equity, 2) });
@@ -286,20 +286,20 @@ const RESULT_PARAMS: Record<
   { drift: number; vol: number; numTrades: number; winRate: number }
 > = {
   "3f7c1b2a-2e4d-4a9c-9b1e-1a2b3c4d5e6f": {
-    drift: 0.0007,
-    vol: 0.012,
+    drift: 0.00095,
+    vol: 0.011,
     numTrades: 73,
     winRate: 0.56,
   },
   "7a1d9c44-5b62-4f0e-8a3d-2c6e7f81b903": {
-    drift: 0.0004,
+    drift: 0.0005,
     vol: 0.016,
     numTrades: 112,
     winRate: 0.49,
   },
   "b2e8f6a1-9d33-47c5-bb71-0e4a5d6c7f12": {
-    drift: 0.0006,
-    vol: 0.011,
+    drift: 0.0007,
+    vol: 0.01,
     numTrades: 10,
     winRate: 0.6,
   },
@@ -505,7 +505,7 @@ function buildEntry(
 
   const aggRationale =
     decisionSide === "hold"
-      ? "Advisors split — chart constructive but news flags risk; standing aside."
+      ? "Advisors split: chart constructive but news flags risk; standing aside."
       : decisionSide === "buy"
         ? "Strategy buy confirmed by the panel; sizing to target weight."
         : "Panel leans sell on deteriorating fundamentals; reducing exposure.";
@@ -528,7 +528,7 @@ function buildEntry(
   const maxNotional = portfolioEquity * 0.2;
   if (decisionSide === "hold") {
     approved = false;
-    riskReason = "No actionable decision — nothing to gate.";
+    riskReason = "No actionable decision; nothing to gate.";
   } else if (archetype === "risk_veto") {
     approved = false;
     vetoed = true;

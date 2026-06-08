@@ -18,7 +18,7 @@ export default function RunLayout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-10 md:px-8">
+    <div className="mx-auto max-w-6xl px-5 py-10 md:px-8">
       <Link
         href="/"
         className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-fg"

@@ -24,6 +24,11 @@ Stance = Literal["buy", "hold", "sell"]
 Side = Literal["buy", "sell"]
 DecisionSide = Literal["buy", "sell", "hold"]
 
+# Declarative-strategy primitives (used by nl_generated specs; see app/strategies/nl_spec.py).
+Indicator = Literal["sma", "ema", "rsi", "price", "volume"]
+ConditionOperator = Literal["gt", "lt", "cross_above", "cross_below"]
+CombineMode = Literal["all", "any"]
+
 
 class _Strict(BaseModel):
     """Base for closed schemas (additionalProperties: false in the contract)."""
@@ -35,7 +40,9 @@ class _Strict(BaseModel):
 
 
 class StrategyConfig(_Strict):
-    type: Literal["ma_crossover", "rsi_reversion", "buy_hold"]
+    type: Literal["ma_crossover", "rsi_reversion", "buy_hold", "nl_generated"]
+    # Strategy-specific params. For "nl_generated" this is a StrategySpec (validated by the
+    # interpreter in app/strategies/nl_spec.py before it can run).
     params: dict[str, Any]
 
 

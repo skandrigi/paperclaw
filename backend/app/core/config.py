@@ -5,8 +5,8 @@ centralizes config so the rest of the code never calls os.getenv directly.
 
 NOTE: v1 advisor agents run on a LOCAL LLM via Ollama — no Anthropic / external LLM API key
 is used anywhere. The Ollama settings below default to a local install, so no .env entry is
-required to run. (The root .env.example still lists ANTHROPIC_API_KEY and lacks OLLAMA_*; that
-is a root file this instance does not edit — flag it for a coordinated update.)
+required to run. The local database is SQLite (see DATABASE_URL in the root .env.example); the
+SQLAlchemy engine also supports Postgres when DATABASE_URL uses the postgresql scheme.
 """
 
 from pydantic_settings import BaseSettings, SettingsConfigDict

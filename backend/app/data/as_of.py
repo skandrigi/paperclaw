@@ -42,6 +42,10 @@ _MARKET_ETF = "SPY"          # broad market — volatility proxy
 _TREASURY_ETF = "IEF"        # 7-10y treasuries — a rates/yield level proxy
 _SECTOR_ETFS = ("XLK", "XLF", "XLE", "XLV")  # tech, financials, energy, health
 
+# The non-universe symbols the macro view needs bars for. The runner pre-fetches these into the
+# panel when the macro advisor is enabled, so macro_series() isn't served empty (all-zero) data.
+MACRO_PROXY_SYMBOLS: tuple[str, ...] = (_MARKET_ETF, _TREASURY_ETF, *_SECTOR_ETFS)
+
 _VOL_WINDOW = 21             # ~1 trading month for the volatility proxy
 _SECTOR_WINDOW = 20          # trailing window for sector performance
 _TRADING_DAYS_PER_YEAR = 252
