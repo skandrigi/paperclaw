@@ -23,6 +23,9 @@ class Strategy(ABC):
     name: ClassVar[str]
     description: ClassVar[str]
     param_schema: ClassVar[dict[str, Any]]
+    # Whether GET /strategies surfaces this as a user-pickable strategy. nl_generated is built
+    # from a generated spec (POST /strategies/generate), not chosen from the list, so it is False.
+    listable: ClassVar[bool] = True
 
     def __init__(self, params: dict[str, Any]):
         self.params = params

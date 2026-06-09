@@ -8,6 +8,19 @@ def sma(values: list[float]) -> float:
     return sum(values) / len(values)
 
 
+def ema(values: list[float], period: int) -> float:
+    """Exponential moving average over `values` (ascending), smoothing 2/(period+1).
+
+    Seeded with the first value and rolled forward, so the result is deterministic for a fixed
+    input series. Caller guarantees `values` is non-empty.
+    """
+    k = 2.0 / (period + 1)
+    e = values[0]
+    for v in values[1:]:
+        e = v * k + e * (1.0 - k)
+    return e
+
+
 def rsi(closes: list[float], period: int) -> float:
     """Wilder's RSI over `period`, computed from the full `closes` series (ascending).
 

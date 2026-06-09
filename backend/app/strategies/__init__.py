@@ -10,12 +10,14 @@ from app.models.schemas import StrategyConfig, StrategyInfo
 from app.strategies.base import Strategy
 from app.strategies.buy_hold import BuyHold
 from app.strategies.ma_crossover import MaCrossover
+from app.strategies.nl_spec import NlGeneratedStrategy
 from app.strategies.rsi_reversion import RsiReversion
 
 _REGISTRY: dict[str, type[Strategy]] = {
     MaCrossover.type: MaCrossover,
     RsiReversion.type: RsiReversion,
     BuyHold.type: BuyHold,
+    NlGeneratedStrategy.type: NlGeneratedStrategy,
 }
 
 
@@ -28,6 +30,8 @@ def build_strategy(config: StrategyConfig) -> Strategy:
 
 
 def strategy_infos() -> list[StrategyInfo]:
+    """Pickable strategies for GET /strategies. nl_generated is excluded (listable=False): it's
+    built from a generated spec via POST /strategies/generate, not chosen from this list."""
     return [
         StrategyInfo(
             type=cls.type,
@@ -36,6 +40,7 @@ def strategy_infos() -> list[StrategyInfo]:
             param_schema=cls.param_schema,
         )
         for cls in _REGISTRY.values()
+        if cls.listable
     ]
 
 
