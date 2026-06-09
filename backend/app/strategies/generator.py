@@ -68,12 +68,18 @@ def _name_from(description: str) -> str:
     return short[0].upper() + short[1:]
 
 
-def _build_prompt(description: str, universe: list[str] | None) -> tuple[str, str]:
+def _build_prompt(
+    description: str, universe: list[str] | None, error: str | None = None
+) -> tuple[str, str]:
     system = (
         "You translate a plain-English trading idea into a STRICT JSON strategy spec. Output "
         "ONLY JSON matching the provided schema — no prose. Rules: "
         "indicator is one of sma, ema, rsi, price, volume. "
-        "sma/ema/rsi REQUIRE an integer period; price and volume take NO period. "
+        "sma/ema/rsi REQUIRE an integer period; price and volume take NO period (omit it). "
+        "An 'N-day' or 'N-period' moving average is indicator sma (or ema) with period N — never "
+        "price with a period. "
+        "Each condition compares ONE indicator to a NUMERIC threshold; you cannot compare two "
+        "indicators to each other, so pick a concrete number for threshold. "
         "operator is one of gt, lt, cross_above, cross_below (gt/lt compare now to threshold; "
         "cross_above/cross_below detect an edge versus the prior bar). "
         "combine is all (AND) or any (OR). side is buy or sell. "
@@ -83,6 +89,12 @@ def _build_prompt(description: str, universe: list[str] | None) -> tuple[str, st
     parts = [f"Description: {description.strip()}"]
     if universe:
         parts.append(f"Universe (context only): {', '.join(universe)}")
+    if error:
+        # Deterministic models repeat themselves; feed the rejection back so the retry can correct.
+        parts.append(
+            f"Your previous answer was INVALID and was rejected: {error} "
+            "Return corrected JSON that fixes exactly this problem."
+        )
     parts.append("Return the JSON spec now.")
     return system, "\n".join(parts)
 
@@ -105,16 +117,16 @@ class StrategyGenerator:
         return result
 
     def _invoke(self, description: str, universe: list[str] | None) -> StrategySpec:
-        """Call the model; strict-validate; retry once; raise a typed error if still invalid."""
-        system, user = _build_prompt(description, universe)
+        """Call the model; strict-validate; retry once (feeding the error back); raise if still bad."""
         schema = StrategySpec.model_json_schema()
-        last_error: Exception | None = None
+        last_error: str | None = None
         for _ in range(_MAX_ATTEMPTS):
+            system, user = _build_prompt(description, universe, error=last_error)
             raw = self.llm.complete(system, user, schema)
             try:
                 return StrategySpec.model_validate_json(raw)
             except (ValidationError, ValueError) as exc:
-                last_error = exc
+                last_error = str(exc)
         raise StrategyGenerationError(
             f"could not generate a valid strategy from the description: {last_error}"
         )

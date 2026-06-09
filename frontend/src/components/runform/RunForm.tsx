@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { api, type StrategyInfo } from "@/lib/api";
+import { api, type GeneratedStrategy, type StrategyInfo } from "@/lib/api";
 import {
   ADVISORS,
   ADVISOR_LABELS,
@@ -11,6 +11,7 @@ import {
   defaultParams,
   paramFields,
   validate,
+  NL_STRATEGY_TYPE,
   type AdvisorId,
   type RunForm as RunFormState,
   type StrategyType,
@@ -25,6 +26,7 @@ import {
   TextInput,
 } from "@/components/form/fields";
 import { SymbolsInput } from "@/components/form/SymbolsInput";
+import { NlStrategyBuilder } from "@/components/runform/NlStrategyBuilder";
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -56,8 +58,18 @@ export function RunForm({ strategies }: { strategies: StrategyInfo[] }) {
     setForm((f) => ({ ...f, strategyType: type, params: defaultParams(info) }));
   }
 
+  function onGenerated(g: GeneratedStrategy | null) {
+    setForm((f) => ({ ...f, nlSpec: g?.spec ?? null, nlName: g?.name ?? null }));
+    touch("strategy");
+  }
+
+  const isNl = form.strategyType === NL_STRATEGY_TYPE;
   const activeStrategy = strategies.find((s) => s.type === form.strategyType);
   const fields = paramFields(activeStrategy);
+  const strategyOptions = [
+    ...strategies.map((s) => ({ value: s.type as StrategyType, label: s.name })),
+    { value: NL_STRATEGY_TYPE, label: "Natural language" },
+  ];
   const enabledAdvisors = ADVISORS.filter((a) => form.advisors[a]);
 
   async function onSubmit(e: React.FormEvent) {
@@ -149,46 +161,69 @@ export function RunForm({ strategies }: { strategies: StrategyInfo[] }) {
               id="strategy"
               value={form.strategyType}
               onChange={onStrategyChange}
-              options={strategies.map((s) => ({ value: s.type as StrategyType, label: s.name }))}
+              options={strategyOptions}
             />
           </Field>
           <div className="hidden sm:block" />
-          {activeStrategy && (
-            <p className="-mt-2 text-sm text-muted sm:col-span-2">
-              {activeStrategy.description}
-            </p>
-          )}
-          {fields.length === 0 ? (
-            <p className="text-sm text-faint sm:col-span-2">
-              No parameters for this strategy.
-            </p>
+          {isNl ? (
+            <>
+              <p className="-mt-2 text-sm text-muted sm:col-span-2">
+                Describe a strategy in plain English; a local model translates it into a
+                declarative spec the engine runs deterministically.
+              </p>
+              <NlStrategyBuilder
+                description={form.nlDescription}
+                onDescriptionChange={(v) => set("nlDescription", v)}
+                universe={form.universe}
+                spec={form.nlSpec}
+                name={form.nlName}
+                onGenerated={onGenerated}
+                invalid={!!show("strategy")}
+              />
+              {show("strategy") && (
+                <p className="-mt-1 text-xs text-sell sm:col-span-2">{show("strategy")}</p>
+              )}
+            </>
           ) : (
-            fields.map((f) => (
-              <Field
-                key={f.key}
-                label={cap(f.key)}
-                htmlFor={`param-${f.key}`}
-                error={show(`param_${f.key}`)}
-                hint={
-                  f.min !== undefined && f.max !== undefined
-                    ? `${f.min}–${f.max}`
-                    : undefined
-                }
-              >
-                <NumberInput
-                  id={`param-${f.key}`}
-                  value={form.params[f.key]}
-                  onChange={(v) => {
-                    setForm((s) => ({ ...s, params: { ...s.params, [f.key]: v } }));
-                    touch(`param_${f.key}`);
-                  }}
-                  step={f.type === "integer" ? 1 : 0.01}
-                  min={f.min}
-                  max={f.max}
-                  invalid={!!show(`param_${f.key}`)}
-                />
-              </Field>
-            ))
+            <>
+              {activeStrategy && (
+                <p className="-mt-2 text-sm text-muted sm:col-span-2">
+                  {activeStrategy.description}
+                </p>
+              )}
+              {fields.length === 0 ? (
+                <p className="text-sm text-faint sm:col-span-2">
+                  No parameters for this strategy.
+                </p>
+              ) : (
+                fields.map((f) => (
+                  <Field
+                    key={f.key}
+                    label={cap(f.key)}
+                    htmlFor={`param-${f.key}`}
+                    error={show(`param_${f.key}`)}
+                    hint={
+                      f.min !== undefined && f.max !== undefined
+                        ? `${f.min}–${f.max}`
+                        : undefined
+                    }
+                  >
+                    <NumberInput
+                      id={`param-${f.key}`}
+                      value={form.params[f.key]}
+                      onChange={(v) => {
+                        setForm((s) => ({ ...s, params: { ...s.params, [f.key]: v } }));
+                        touch(`param_${f.key}`);
+                      }}
+                      step={f.type === "integer" ? 1 : 0.01}
+                      min={f.min}
+                      max={f.max}
+                      invalid={!!show(`param_${f.key}`)}
+                    />
+                  </Field>
+                ))
+              )}
+            </>
           )}
         </div>
       </Section>

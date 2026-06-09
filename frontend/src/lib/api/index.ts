@@ -26,4 +26,8 @@ export type {
   RunDetail,
   BacktestResult,
   LedgerEntry,
+  StrategyGenerateRequest,
+  GeneratedStrategy,
+  StrategySpec,
+  StrategyCondition,
 } from "./client";

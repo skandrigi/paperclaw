@@ -109,6 +109,11 @@ export const mockApi: Api = {
     return entries;
   },
 
+  async generateStrategy(body) {
+    await latency(700); // stand in for local-model latency
+    return mockGenerate(body.description);
+  },
+
   async createRun(config) {
     await latency(320);
     const runId = crypto.randomUUID();
@@ -117,6 +122,56 @@ export const mockApi: Api = {
     return { run_id: runId, status: "queued" };
   },
 };
+
+/**
+ * A tiny deterministic stand-in for the backend's local-model generator: light keyword parsing
+ * into a single, schema-valid condition. Good enough to demo the flow on mocks; the real backend
+ * uses Ollama. Defaults to an RSI-oversold buy when nothing recognizable is found.
+ */
+function mockGenerate(description: string): S["GeneratedStrategy"] {
+  const text = description.toLowerCase();
+  const num = (re: RegExp, fallback: number) => {
+    const m = text.match(re);
+    return m ? Number(m[1]) : fallback;
+  };
+
+  const side: S["Side"] = /\bsell|exit|short\b/.test(text) ? "sell" : "buy";
+
+  let indicator: S["Indicator"] = "rsi";
+  let period: number | null = num(/(\d+)[ -]?day|\bperiod\s*(\d+)/, 14);
+  if (/\bsma|simple moving average\b/.test(text)) indicator = "sma";
+  else if (/\bema|exponential moving average|moving average\b/.test(text))
+    indicator = "ema";
+  else if (/\bvolume\b/.test(text)) {
+    indicator = "volume";
+    period = null;
+  } else if (/\bprice\b/.test(text) && !/\brsi\b/.test(text)) {
+    indicator = "price";
+    period = null;
+  }
+
+  let operator: S["ConditionOperator"] = "lt";
+  if (/cross(es)? above|crosses up/.test(text)) operator = "cross_above";
+  else if (/cross(es)? below|crosses down/.test(text)) operator = "cross_below";
+  else if (/above|over|greater|exceeds|rises?/.test(text)) operator = "gt";
+  else if (/below|under|less|drops?|falls?/.test(text)) operator = "lt";
+
+  const threshold = num(/(\d+(?:\.\d+)?)(?!\s*[- ]?day)/, indicator === "rsi" ? 30 : 0);
+  const pct = num(/(\d+(?:\.\d+)?)\s*%/, 20);
+
+  const spec: S["StrategySpec"] = {
+    conditions: [{ indicator, period, operator, threshold }],
+    combine: "all",
+    side,
+    target_weight: Math.min(Math.max(pct / 100, 0), 1),
+  };
+  const cleaned = description.trim().slice(0, 60) || "Generated strategy";
+  return {
+    name: cleaned[0].toUpperCase() + cleaned.slice(1),
+    type: "nl_generated",
+    spec,
+  };
+}
 
 function notFound(detail: string): Error {
   return new Error(`404 Not Found: ${detail}`);

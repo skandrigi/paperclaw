@@ -17,6 +17,10 @@ export type RunSummary = Schemas["RunSummary"];
 export type RunDetail = Schemas["RunDetail"];
 export type BacktestResult = Schemas["BacktestResult"];
 export type LedgerEntry = Schemas["LedgerEntry"];
+export type StrategyGenerateRequest = Schemas["StrategyGenerateRequest"];
+export type GeneratedStrategy = Schemas["GeneratedStrategy"];
+export type StrategySpec = Schemas["StrategySpec"];
+export type StrategyCondition = Schemas["StrategyCondition"];
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000";
@@ -45,9 +49,20 @@ async function post<TBody, TResp>(path: string, body: TBody): Promise<TResp> {
     body: JSON.stringify(body),
   });
   if (!res.ok) {
-    throw new Error(`POST ${path} failed: ${res.status} ${res.statusText}`);
+    throw new Error(await errorMessage(res, `POST ${path}`));
   }
   return (await res.json()) as TResp;
+}
+
+/** Prefer the backend's `{ detail }` (e.g. a 422 explanation) over a bare status line. */
+async function errorMessage(res: Response, label: string): Promise<string> {
+  try {
+    const body = (await res.json()) as { detail?: string };
+    if (body?.detail) return body.detail;
+  } catch {
+    // non-JSON body; fall through to the status line
+  }
+  return `${label} failed: ${res.status} ${res.statusText}`;
 }
 
 /**
@@ -57,6 +72,11 @@ async function post<TBody, TResp>(path: string, body: TBody): Promise<TResp> {
  */
 export const realApi = {
   listStrategies: () => get<StrategyInfo[]>("/strategies"),
+  generateStrategy: (body: StrategyGenerateRequest) =>
+    post<StrategyGenerateRequest, GeneratedStrategy>(
+      "/strategies/generate",
+      body,
+    ),
   createRun: (config: RunConfigCreate) =>
     post<RunConfigCreate, RunCreated>("/runs", config),
   listRuns: () => get<RunSummary[]>("/runs"),

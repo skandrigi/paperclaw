@@ -6,12 +6,16 @@
  * return type is the generated contract type, an invalid config literally
  * cannot be constructed here — the form's submit button is bound to this.
  */
-import type { RunConfigCreate, StrategyInfo } from "@/lib/api";
+import type { RunConfigCreate, StrategyInfo, StrategySpec } from "@/lib/api";
 import type { components } from "@/lib/api/types";
 
 type Schemas = components["schemas"];
 export type StrategyType = Schemas["StrategyConfig"]["type"];
 export type AggregatorType = Schemas["AggregatorConfig"]["type"];
+
+// The synthetic "Natural language" option — not returned by GET /strategies (it's reached via
+// POST /strategies/generate), but offered in the picker alongside the predefined strategies.
+export const NL_STRATEGY_TYPE = "nl_generated" as const;
 
 export const ADVISORS = ["chart", "news", "macro"] as const;
 export type AdvisorId = (typeof ADVISORS)[number];
@@ -43,6 +47,11 @@ export type RunForm = {
   starting_capital: string;
   strategyType: StrategyType;
   params: Record<string, number>;
+  // Natural-language strategy: the user's description and the spec generated from it (null until
+  // they generate one). Only relevant when strategyType === "nl_generated".
+  nlDescription: string;
+  nlSpec: StrategySpec | null;
+  nlName: string | null;
   advisors: Record<AdvisorId, boolean>;
   aggregatorType: AggregatorType;
   weights: Record<AdvisorId, number>;
@@ -60,6 +69,9 @@ export function defaultForm(): RunForm {
     starting_capital: "100000",
     strategyType: "ma_crossover",
     params: {},
+    nlDescription: "",
+    nlSpec: null,
+    nlName: null,
     advisors: { chart: true, news: true, macro: true },
     aggregatorType: "weighted_vote",
     weights: { chart: 0.5, news: 0.3, macro: 0.2 },
@@ -123,34 +135,40 @@ export function validate(
   if (!form.starting_capital.trim() || !Number.isFinite(capital) || capital <= 0)
     errors.starting_capital = "Enter a positive starting capital.";
 
-  const info = strategies.find((s) => s.type === form.strategyType);
-  for (const f of paramFields(info)) {
-    const v = form.params[f.key];
-    if (v === undefined || !Number.isFinite(v)) {
-      errors[`param_${f.key}`] = "Required.";
-      continue;
+  const isNl = form.strategyType === NL_STRATEGY_TYPE;
+  if (isNl) {
+    // No param fields for nl_generated; it must have a generated spec to run.
+    if (!form.nlSpec) errors.strategy = "Generate a strategy from your description first.";
+  } else {
+    const info = strategies.find((s) => s.type === form.strategyType);
+    for (const f of paramFields(info)) {
+      const v = form.params[f.key];
+      if (v === undefined || !Number.isFinite(v)) {
+        errors[`param_${f.key}`] = "Required.";
+        continue;
+      }
+      if (f.type === "integer" && !Number.isInteger(v))
+        errors[`param_${f.key}`] = "Whole number.";
+      if (f.min !== undefined && v < f.min) errors[`param_${f.key}`] = `Min ${f.min}.`;
+      if (f.max !== undefined && v > f.max) errors[`param_${f.key}`] = `Max ${f.max}.`;
     }
-    if (f.type === "integer" && !Number.isInteger(v))
-      errors[`param_${f.key}`] = "Whole number.";
-    if (f.min !== undefined && v < f.min) errors[`param_${f.key}`] = `Min ${f.min}.`;
-    if (f.max !== undefined && v > f.max) errors[`param_${f.key}`] = `Max ${f.max}.`;
-  }
-  // Strategy-specific cross-field rules.
-  if (form.strategyType === "ma_crossover") {
-    if (
-      Number.isFinite(form.params.fast) &&
-      Number.isFinite(form.params.slow) &&
-      form.params.fast >= form.params.slow
-    )
-      errors.param_slow = "Slow must exceed fast.";
-  }
-  if (form.strategyType === "rsi_reversion") {
-    if (
-      Number.isFinite(form.params.lower) &&
-      Number.isFinite(form.params.upper) &&
-      form.params.lower >= form.params.upper
-    )
-      errors.param_upper = "Upper must exceed lower.";
+    // Strategy-specific cross-field rules.
+    if (form.strategyType === "ma_crossover") {
+      if (
+        Number.isFinite(form.params.fast) &&
+        Number.isFinite(form.params.slow) &&
+        form.params.fast >= form.params.slow
+      )
+        errors.param_slow = "Slow must exceed fast.";
+    }
+    if (form.strategyType === "rsi_reversion") {
+      if (
+        Number.isFinite(form.params.lower) &&
+        Number.isFinite(form.params.upper) &&
+        form.params.lower >= form.params.upper
+      )
+        errors.param_upper = "Upper must exceed lower.";
+    }
   }
 
   const enabled = ADVISORS.filter((a) => form.advisors[a]);
@@ -185,7 +203,13 @@ export function validate(
     start_date: form.start_date,
     end_date: form.end_date,
     starting_capital: capital,
-    strategy: { type: form.strategyType, params: { ...form.params } },
+    strategy:
+      isNl && form.nlSpec
+        ? {
+            type: NL_STRATEGY_TYPE,
+            params: form.nlSpec as unknown as Record<string, unknown>,
+          }
+        : { type: form.strategyType, params: { ...form.params } },
     advisors_enabled: enabled,
     aggregator:
       form.aggregatorType === "weighted_vote"
