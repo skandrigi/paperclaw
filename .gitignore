@@ -17,6 +17,7 @@ node_modules/
 out/
 npm-debug.log*
 yarn-error.log*
+graphify-out/cache
 
 # Build / tooling
 dist/
