@@ -3,51 +3,52 @@
 @tailwind utilities;
 
 /*
- * Paperclaw design tokens — "terminal-quant, calm".
- * Channels are space-separated RGB so Tailwind can apply alpha (rgb(var(--x) / <alpha>)).
+ * Paperclaw design tokens: "bench instrument, research note".
+ * Sharp hairline structure, dense tabular data, one amber signal spent only
+ * where it means something. Channels are space-separated RGB so Tailwind can
+ * apply alpha (rgb(var(--x) / <alpha>)).
  * Theme = a class on <html> ("dark" | "light"); every token is redefined per theme.
+ * All text-role tokens hold >= 4.5:1 on every surface they sit on (verified).
  */
 
 @layer base {
   :root,
   .dark {
-    --bg: 11 13 16; /* #0B0D10 */
-    --surface: 20 23 28; /* #14171C */
-    --raised: 26 30 36; /* #1A1E24 */
-    --line: 36 41 48; /* hairline */
-    --line-strong: 52 59 68;
+    --bg: 8 10 12; /* #080A0C */
+    --surface: 19 23 27; /* #13171B */
+    --raised: 27 32 38; /* #1B2026 */
+    --line: 36 42 48; /* hairline */
+    --line-strong: 56 64 72;
 
-    --fg: 230 232 235; /* primary text */
-    --muted: 155 163 173; /* secondary — 7.6:1 on bg */
-    --faint: 118 126 135; /* tertiary — 4.7:1 on bg (AA) */
+    --fg: 231 233 236; /* primary text — 16.3:1 on bg */
+    --muted: 170 178 188; /* secondary — 9.3:1 */
+    --faint: 129 138 148; /* tertiary — 5.7:1 on bg, 4.7:1 on raised */
 
-    --accent: 224 163 62; /* amber #E0A33E */
-    --accent-soft: 224 163 62;
+    --accent: 226 163 60; /* signal amber — 9.0:1 */
 
-    --buy: 70 185 138; /* desaturated teal-green */
-    --sell: 229 96 77; /* calm red */
-    --hold: 155 163 173; /* neutral */
+    --buy: 77 186 141; /* 8.2:1 */
+    --sell: 231 107 86; /* 6.3:1 */
+    --hold: 170 178 188;
 
     color-scheme: dark;
   }
 
   .light {
-    --bg: 249 250 251;
+    --bg: 246 247 248;
     --surface: 255 255 255;
     --raised: 255 255 255;
-    --line: 228 231 236;
-    --line-strong: 209 213 219;
+    --line: 221 225 230;
+    --line-strong: 194 201 209;
 
-    --fg: 23 27 33;
-    --muted: 90 99 110; /* 5.8:1 on bg */
-    --faint: 107 114 123; /* 4.6:1 on bg (AA) */
+    --fg: 21 25 30; /* 16.5:1 on bg */
+    --muted: 77 86 95; /* 7.0:1 */
+    --faint: 95 103 112; /* 5.4:1 */
 
-    --accent: 176 120 20; /* darker amber for contrast on light */
-    --accent-soft: 176 120 20;
+    --accent: 143 94 6; /* ink amber — 5.2:1 */
 
-    --buy: 22 145 100;
-    --sell: 200 60 45;
-    --hold: 90 99 110;
+    --buy: 16 118 80; /* 5.3:1 */
+    --sell: 186 52 36; /* 5.4:1 */
+    --hold: 77 86 95;
 
     color-scheme: light;
   }
@@ -60,7 +61,6 @@
   body {
     background-color: rgb(var(--bg));
     color: rgb(var(--fg));
-    font-feature-settings: "cv05" 1, "ss01" 1;
   }
 
   /* All numerals/dates/symbols use the mono face with aligned figures. */
@@ -86,7 +86,7 @@
     }
   }
 
-  /* Subtle, calm scrollbars. */
+  /* Quiet, square scrollbars: instrument, not toy. */
   * {
     scrollbar-width: thin;
     scrollbar-color: rgb(var(--line-strong)) transparent;
@@ -97,7 +97,6 @@
   }
   *::-webkit-scrollbar-thumb {
     background-color: rgb(var(--line-strong));
-    border-radius: 9999px;
     border: 3px solid transparent;
     background-clip: content-box;
   }

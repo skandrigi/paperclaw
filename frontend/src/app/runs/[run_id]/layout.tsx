@@ -18,34 +18,36 @@ export default function RunLayout({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10 md:px-8">
+    <div className="mx-auto max-w-6xl px-5 py-8 md:px-8">
       <Link
         href="/"
-        className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-fg"
+        className="inline-flex items-center gap-1.5 font-mono text-2xs uppercase tracking-[0.08em] text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
       >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" aria-hidden="true">
           <path d="M15 6l-6 6 6 6" />
         </svg>
         Runs
       </Link>
 
       {error && (
-        <p className="mt-4 rounded border border-sell/30 bg-sell/5 px-4 py-3 text-sm text-sell">
+        <p className="mt-4 border border-sell/30 bg-sell/5 px-4 py-3 text-sm text-sell">
           {error}
         </p>
       )}
 
-      <header className="mt-2 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="text-lg font-semibold tracking-tight text-fg">
-            {run ? run.name : <span className="text-faint">Loading run…</span>}
-          </h1>
-          {run && <p className="mt-1 font-mono text-2xs text-faint">{run.id}</p>}
-        </div>
-        {run && <StatusBadge status={run.status} />}
+      <header className="mt-4">
+        <h1 className="text-2xl font-bold tracking-tight text-fg">
+          {run ? run.name : <span className="text-faint">Loading run…</span>}
+        </h1>
+        {run && (
+          <p className="mt-2.5 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-2xs text-muted tnum">
+            <StatusBadge status={run.status} />
+            <span className="text-faint">{run.id}</span>
+          </p>
+        )}
       </header>
 
-      <nav className="mt-5 flex gap-1 border-b border-line">
+      <nav className="mt-6 flex gap-6 border-b border-line">
         {tabs.map((t) => {
           const active = pathname === t.href;
           return (
@@ -54,7 +56,8 @@ export default function RunLayout({ children }: { children: React.ReactNode }) {
               href={t.href}
               aria-current={active ? "page" : undefined}
               className={[
-                "relative -mb-px border-b-2 px-3 py-2 text-sm transition-colors",
+                "-mb-px border-b-2 pb-2.5 font-mono text-xs uppercase tracking-[0.08em] transition-colors",
+                "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent",
                 active
                   ? "border-accent text-fg"
                   : "border-transparent text-muted hover:text-fg",

@@ -31,12 +31,12 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 flex h-screen w-[60px] shrink-0 flex-col border-r border-line bg-surface md:w-[224px]">
-      <div className="flex h-14 items-center justify-center px-3 md:justify-start md:px-5">
+    <aside className="sticky top-0 flex h-screen w-[60px] shrink-0 flex-col border-r border-line bg-bg md:w-[224px]">
+      <div className="flex h-14 items-center justify-center border-b border-line px-3 md:justify-start md:px-5">
         <Wordmark />
       </div>
 
-      <nav className="flex flex-col gap-0.5 px-2 pt-2 md:px-3">
+      <nav className="flex flex-col pt-3">
         {NAV.map((item) => {
           const active = item.match(pathname);
           return (
@@ -46,18 +46,19 @@ export function Sidebar() {
               title={item.label}
               aria-current={active ? "page" : undefined}
               className={[
-                "group relative flex items-center justify-center gap-2.5 rounded px-3 py-2 text-sm transition-colors md:justify-start",
-                "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent",
+                "group relative flex items-center justify-center gap-2.5 px-3 py-2.5 font-mono text-xs uppercase tracking-[0.08em] transition-colors md:justify-start md:px-5",
+                "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-accent",
                 active
-                  ? "bg-raised text-fg"
-                  : "text-muted hover:bg-raised/60 hover:text-fg",
+                  ? "bg-surface text-fg"
+                  : "text-muted hover:bg-surface/60 hover:text-fg",
               ].join(" ")}
             >
               <span
                 className={[
-                  "absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-accent transition-opacity",
+                  "absolute bottom-0 left-0 top-0 w-[2px] bg-accent transition-opacity",
                   active ? "opacity-100" : "opacity-0",
                 ].join(" ")}
+                aria-hidden="true"
               />
               <span
                 className={
@@ -82,15 +83,15 @@ export function Sidebar() {
 
 function Wordmark() {
   return (
-    <span className="flex items-center gap-2 text-sm font-semibold tracking-tight text-fg">
-      <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-accent/15 text-accent">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <span className="flex items-center gap-2.5 text-base font-bold tracking-tight text-fg">
+      <span className="grid h-6 w-6 shrink-0 place-items-center border border-accent/50 text-accent">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M4 15l4-5 3.5 3L17 7l3 3"
             stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            strokeWidth="2"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
           />
         </svg>
       </span>
@@ -104,12 +105,11 @@ function DataModeBadge() {
   return (
     <span
       title={live ? "Live API" : "Mock data"}
-      className="inline-flex items-center gap-1.5 text-2xs uppercase tracking-wide text-faint"
+      className="inline-flex items-center gap-1.5 font-mono text-2xs uppercase tracking-[0.08em] text-muted"
     >
       <span
-        className={["h-1.5 w-1.5 rounded-full", live ? "bg-buy" : "bg-accent"].join(
-          " ",
-        )}
+        className={["h-1.5 w-1.5", live ? "bg-buy" : "bg-accent"].join(" ")}
+        aria-hidden="true"
       />
       <span className="hidden md:inline">{live ? "Live API" : "Mock data"}</span>
     </span>
@@ -118,7 +118,7 @@ function DataModeBadge() {
 
 function RunsIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true">
       <path d="M4 6h16M4 12h16M4 18h10" />
     </svg>
   );
@@ -126,7 +126,7 @@ function RunsIcon() {
 
 function PlusIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" aria-hidden="true">
       <path d="M12 5v14M5 12h14" />
     </svg>
   );

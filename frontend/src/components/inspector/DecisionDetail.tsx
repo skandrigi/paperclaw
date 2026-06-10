@@ -26,11 +26,12 @@ export function DecisionDetail({ entry }: { entry: LedgerEntry }) {
   const decision = stanceOf(aggregated.side);
 
   return (
-    <div className="rounded border border-line bg-surface">
+    <article className="border border-line border-t-2 border-t-fg bg-surface">
       <Header entry={entry} />
       <div className="px-5 py-5">
         {/* 1. Strategy signal */}
         <RailStage
+          index={1}
           label="Strategy signal"
           meta={
             entry.strategy_signal && (
@@ -40,7 +41,9 @@ export function DecisionDetail({ entry }: { entry: LedgerEntry }) {
         >
           {entry.strategy_signal ? (
             <div className="space-y-1.5">
-              <p className="text-sm text-fg">{entry.strategy_signal.reason}</p>
+              <p className="font-serif text-sm leading-relaxed text-fg">
+                {entry.strategy_signal.reason}
+              </p>
               <p className="font-mono text-2xs text-faint tnum">
                 target weight {num(entry.strategy_signal.target_weight * 100, 1)}%
               </p>
@@ -54,22 +57,21 @@ export function DecisionDetail({ entry }: { entry: LedgerEntry }) {
 
         {/* 2. Advisory panel */}
         <RailStage
+          index={2}
           label={`Advisory panel · ${entry.opinions.length} agents`}
           meta={<Tally opinions={entry.opinions} />}
         >
-          <div className="flex flex-wrap gap-2.5">
+          <div className="divide-y divide-line border-y border-line">
             {entry.opinions.map((o) => (
-              <AdvisorCard key={o.agent} opinion={o} />
+              <AdvisorRow key={o.agent} opinion={o} />
             ))}
           </div>
         </RailStage>
 
         {/* 3. Aggregated decision */}
-        <RailStage label="Aggregated decision" dotClass={decision.dot}>
+        <RailStage index={3} label="Aggregated decision" dotClass={decision.dot}>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className={`text-md font-semibold ${decision.text}`}>
-              {decision.label}
-            </span>
+            <StanceChip stance={aggregated.side} boxed />
             <span className="font-mono text-xs text-muted tnum">
               size {num(aggregated.size, 0)}
             </span>
@@ -80,23 +82,26 @@ export function DecisionDetail({ entry }: { entry: LedgerEntry }) {
               />
             </div>
           </div>
-          <p className="mt-2.5 text-sm text-fg">{aggregated.rationale}</p>
+          <p className="mt-2.5 font-serif text-sm leading-relaxed text-fg">
+            {aggregated.rationale}
+          </p>
         </RailStage>
 
         {/* 4. Risk gate */}
         <RailStage
+          index={4}
           label="Risk gate"
           dotClass={VERDICT_DOT[verdict.kind]}
           meta={
             <span
-              className={`inline-flex items-center gap-1.5 text-xs font-medium ${VERDICT_TEXT[verdict.kind]}`}
+              className={`inline-flex items-center gap-1.5 font-mono text-2xs font-medium uppercase tracking-[0.08em] ${VERDICT_TEXT[verdict.kind]}`}
             >
-              <span className={`h-1.5 w-1.5 rounded-full ${VERDICT_DOT[verdict.kind]}`} />
+              <span className={`h-1.5 w-1.5 ${VERDICT_DOT[verdict.kind]}`} />
               {verdict.label}
             </span>
           }
         >
-          <p className="text-sm text-fg">{risk.reason}</p>
+          <p className="font-serif text-sm leading-relaxed text-fg">{risk.reason}</p>
           {verdict.kind === "capped" && (
             <p className="mt-1.5 font-mono text-2xs text-muted tnum">
               {num(aggregated.size, 0)} → {num(risk.adjusted_size, 0)} sh
@@ -106,6 +111,7 @@ export function DecisionDetail({ entry }: { entry: LedgerEntry }) {
 
         {/* 5. Execution */}
         <RailStage
+          index={5}
           label="Execution"
           isLast
           dotClass={fill ? STANCE[fill.side].dot : "bg-faint"}
@@ -113,7 +119,9 @@ export function DecisionDetail({ entry }: { entry: LedgerEntry }) {
             fill ? (
               <StanceChip stance={fill.side} />
             ) : (
-              <span className="text-xs text-faint">No fill</span>
+              <span className="font-mono text-2xs uppercase tracking-[0.08em] text-faint">
+                No fill
+              </span>
             )
           }
         >
@@ -137,7 +145,7 @@ export function DecisionDetail({ entry }: { entry: LedgerEntry }) {
       </div>
 
       <Footer entry={entry} />
-    </div>
+    </article>
   );
 }
 
@@ -152,48 +160,76 @@ function Header({ entry }: { entry: LedgerEntry }) {
         ? "No trade · held"
         : "No fill";
   return (
-    <header className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
-      <div className="flex items-baseline gap-2.5">
-        <span className="font-mono text-md font-semibold text-fg">
+    <header className="border-b border-line px-5 pb-4 pt-4">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="font-mono text-xl font-semibold tracking-tight text-fg">
           {entry.symbol}
-        </span>
-        <span className="font-mono text-xs text-faint tnum">{entry.sim_date}</span>
+        </h2>
+        <span className="font-mono text-xs text-muted tnum">{entry.sim_date}</span>
       </div>
-      <span
-        className={`font-mono text-xs tnum ${fill ? STANCE[fill.side].text : "text-faint"}`}
+      <p
+        className={`mt-1 font-mono text-md font-semibold tnum ${fill ? STANCE[fill.side].text : "text-muted"}`}
       >
         {outcome}
-      </span>
+      </p>
     </header>
   );
 }
 
 function Footer({ entry }: { entry: LedgerEntry }) {
   return (
-    <footer className="flex items-center gap-5 border-t border-line px-5 py-3 font-mono text-2xs text-faint tnum">
-      <span>cash {money(entry.portfolio.cash, { compact: true })}</span>
-      <span>equity {money(entry.portfolio.equity, { compact: true })}</span>
+    <footer className="space-y-1 border-t border-line px-5 py-3 font-mono text-2xs tnum">
+      <LedgerLine label="Cash" value={money(entry.portfolio.cash, { compact: true })} />
+      <LedgerLine
+        label="Equity"
+        value={money(entry.portfolio.equity, { compact: true })}
+      />
     </footer>
   );
 }
 
-function AdvisorCard({ opinion }: { opinion: AgentOpinion }) {
+/** Print-ledger line: label, dotted leader, value. */
+function LedgerLine({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-baseline gap-2">
+      <span className="uppercase tracking-[0.08em] text-faint">{label}</span>
+      <span
+        className="flex-1 border-b border-dotted border-line-strong"
+        aria-hidden="true"
+      />
+      <span className="text-muted">{value}</span>
+    </div>
+  );
+}
+
+/**
+ * One advisor's testimony: measured header line (name, stance, confidence),
+ * then the rationale quoted in serif. Rows divide by hairline, not card.
+ */
+function AdvisorRow({ opinion }: { opinion: AgentOpinion }) {
   const m = STANCE[opinion.stance];
   return (
-    <div className="flex min-w-[150px] flex-1 flex-col gap-2 rounded border border-line bg-bg p-3">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-fg">
+    <div className="py-2.5 first:pt-2 last:pb-2">
+      <div className="flex items-center gap-3">
+        <span className="w-12 shrink-0 text-xs font-medium text-fg">
           {AGENT_LABEL[opinion.agent] ?? opinion.agent}
         </span>
-        <StanceChip stance={opinion.stance} />
+        <StanceChip stance={opinion.stance} className="w-14 shrink-0" />
+        <div className="min-w-0 flex-1">
+          <ConfidenceBar value={opinion.confidence} stance={opinion.stance} />
+        </div>
       </div>
-      <ConfidenceBar value={opinion.confidence} stance={opinion.stance} />
-      <p className="text-xs leading-relaxed text-muted">{opinion.rationale}</p>
-      <span className="mt-auto truncate font-mono text-[10px] text-faint" title={opinion.inputs_hash}>
+      <p className="mt-1.5 font-serif text-sm leading-relaxed text-muted">
+        {opinion.rationale}
+      </p>
+      <p
+        className="mt-1 truncate font-mono text-2xs text-faint"
+        title={opinion.inputs_hash}
+      >
         {opinion.inputs_hash}
-      </span>
+      </p>
       <span className="sr-only">
-        {AGENT_LABEL[opinion.agent]} says {m.label} with{" "}
+        {AGENT_LABEL[opinion.agent] ?? opinion.agent} says {m.label} with{" "}
         {Math.round(opinion.confidence * 100)} percent confidence.
       </span>
     </div>
@@ -208,7 +244,7 @@ function Tally({ opinions }: { opinions: AgentOpinion[] }) {
   const order: ("buy" | "hold" | "sell")[] = ["buy", "hold", "sell"];
   return (
     <div className="flex items-center gap-2">
-      <div className="flex h-1.5 w-20 overflow-hidden rounded-full bg-line">
+      <div className="flex h-1.5 w-20 gap-px" aria-hidden="true">
         {order.map((s) =>
           counts[s] > 0 ? (
             <span
@@ -232,7 +268,9 @@ function Tally({ opinions }: { opinions: AgentOpinion[] }) {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <dt className="text-2xs uppercase tracking-wide text-faint">{label}</dt>
+      <dt className="font-mono text-2xs uppercase tracking-[0.08em] text-faint">
+        {label}
+      </dt>
       <dd className="font-mono text-sm text-fg tnum">{value}</dd>
     </div>
   );

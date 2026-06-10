@@ -70,7 +70,7 @@ export default function LedgerPage() {
 
   if (error) {
     return (
-      <p className="rounded border border-sell/30 bg-sell/5 px-4 py-3 text-sm text-sell">
+      <p className="border border-sell/30 bg-sell/5 px-4 py-3 text-sm text-sell">
         Failed to load decisions: {error}
       </p>
     );
@@ -82,7 +82,7 @@ export default function LedgerPage() {
 
   if (all.length === 0) {
     return (
-      <div className="rounded border border-dashed border-line px-4 py-16 text-center">
+      <div className="border border-dashed border-line px-4 py-16 text-center">
         <p className="text-sm text-muted">No decisions recorded yet.</p>
         <p className="mt-1 text-xs text-faint">
           The ledger fills once the backtest completes.
@@ -93,34 +93,47 @@ export default function LedgerPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      {/* Filters */}
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="flex flex-col gap-1.5">
-          <span className="text-2xs uppercase tracking-wide text-faint">Symbol</span>
-          <Select
-            value={symbol}
-            onChange={setSymbol}
-            options={[
-              { value: "", label: "All symbols" },
-              ...symbols.map((s) => ({ value: s, label: s })),
-            ]}
-          />
+      {/* Filter toolbar: one ruled instrument strip. */}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 border-y border-line py-2.5">
+        <div className="flex items-center gap-2.5">
+          <label
+            htmlFor="filter-symbol"
+            className="font-mono text-2xs uppercase tracking-[0.08em] text-muted"
+          >
+            Symbol
+          </label>
+          <div className="w-[136px]">
+            <Select
+              id="filter-symbol"
+              value={symbol}
+              onChange={setSymbol}
+              options={[
+                { value: "", label: "All symbols" },
+                ...symbols.map((s) => ({ value: s, label: s })),
+              ]}
+            />
+          </div>
         </div>
-        <div className="flex flex-col gap-1.5">
-          <span className="text-2xs uppercase tracking-wide text-faint">Date</span>
-          <Select
-            value={date}
-            onChange={setDate}
-            options={[
-              { value: "", label: "All dates" },
-              ...dates.map((d) => ({ value: d, label: d })),
-            ]}
-          />
+        <div className="flex items-center gap-2.5">
+          <label
+            htmlFor="filter-date"
+            className="font-mono text-2xs uppercase tracking-[0.08em] text-muted"
+          >
+            Date
+          </label>
+          <div className="w-[136px]">
+            <Select
+              id="filter-date"
+              value={date}
+              onChange={setDate}
+              options={[
+                { value: "", label: "All dates" },
+                ...dates.map((d) => ({ value: d, label: d })),
+              ]}
+            />
+          </div>
         </div>
-        <div className="ml-auto flex items-center gap-3 pb-2">
-          <span className="font-mono text-xs text-faint tnum">
-            {entries.length} {entries.length === 1 ? "decision" : "decisions"}
-          </span>
+        <div className="ml-auto flex items-center gap-4">
           {filtered && (
             <button
               type="button"
@@ -128,29 +141,36 @@ export default function LedgerPage() {
                 setSymbol("");
                 setDate("");
               }}
-              className="text-xs text-muted transition-colors hover:text-fg"
+              className="text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
             >
-              Clear
+              Clear filters
             </button>
           )}
+          <span className="font-mono text-2xs uppercase tracking-[0.08em] text-muted tnum">
+            {entries.length} {entries.length === 1 ? "decision" : "decisions"}
+          </span>
         </div>
       </div>
 
-      {/* Master / detail */}
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(360px,420px)]">
-        <LedgerTable
-          entries={entries}
-          selectedKey={selectedKey}
-          onSelect={(e) => setSelectedKey(entryKey(e))}
-        />
-        <div className="lg:sticky lg:top-6">
-          {selected ? (
-            <DecisionDetail entry={selected} />
-          ) : (
-            <div className="rounded border border-dashed border-line px-4 py-16 text-center text-sm text-faint">
-              Select a decision to inspect its chain.
-            </div>
-          )}
+      {/* Master / detail: open broadsheet table, ruled off from the instrument panel. */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(360px,420px)] lg:gap-0">
+        <div className="min-w-0 lg:pr-7">
+          <LedgerTable
+            entries={entries}
+            selectedKey={selectedKey}
+            onSelect={(e) => setSelectedKey(entryKey(e))}
+          />
+        </div>
+        <div className="lg:border-l lg:border-line lg:pl-7">
+          <div className="lg:sticky lg:top-6">
+            {selected ? (
+              <DecisionDetail entry={selected} />
+            ) : (
+              <div className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
+                Select a decision to inspect its chain.
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

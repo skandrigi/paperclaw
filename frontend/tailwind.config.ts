@@ -24,6 +24,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       fontSize: {
@@ -39,8 +40,9 @@ const config: Config = {
       borderColor: {
         DEFAULT: token("line"),
       },
+      // Sharp stance: structure is square; 2px only on the smallest controls.
       borderRadius: {
-        DEFAULT: "0.375rem",
+        DEFAULT: "2px",
       },
     },
   },
