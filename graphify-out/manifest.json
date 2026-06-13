@@ -1,512 +1,727 @@
 {
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/__init__.py": {
+  "backend/app/__init__.py": {
     "mtime": 1780846999.798069,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/agents/__init__.py": {
+  "backend/app/agents/__init__.py": {
     "mtime": 1780879769.7620122,
     "ast_hash": "6ef023798e44c949d80b265195e89ba2",
     "semantic_hash": "6ef023798e44c949d80b265195e89ba2"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/agents/base.py": {
+  "backend/app/agents/base.py": {
     "mtime": 1780879707.0349445,
     "ast_hash": "023f57644f2ff44338f459835dafa838",
     "semantic_hash": "023f57644f2ff44338f459835dafa838"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/agents/cache.py": {
+  "backend/app/agents/cache.py": {
     "mtime": 1780879718.8968904,
     "ast_hash": "2796125bdf0804cc4a0b7b149e456154",
     "semantic_hash": "2796125bdf0804cc4a0b7b149e456154"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/agents/chart.py": {
+  "backend/app/agents/chart.py": {
     "mtime": 1780879729.6233478,
     "ast_hash": "83d2fd8313c3bab1ec0bbc9a172cd823",
     "semantic_hash": "83d2fd8313c3bab1ec0bbc9a172cd823"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/agents/macro.py": {
+  "backend/app/agents/macro.py": {
     "mtime": 1780879750.4321635,
     "ast_hash": "1ac02fa4b3d4ca1d30dc1ea63427118b",
     "semantic_hash": "1ac02fa4b3d4ca1d30dc1ea63427118b"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/agents/news.py": {
+  "backend/app/agents/news.py": {
     "mtime": 1780879741.745145,
     "ast_hash": "8c61939321910e67e0cb15d6097ce70e",
     "semantic_hash": "8c61939321910e67e0cb15d6097ce70e"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/agents/ollama_client.py": {
+  "backend/app/agents/ollama_client.py": {
     "mtime": 1780879759.760872,
     "ast_hash": "319d8ead20bcfa546cb9d8d790e1a1bd",
     "semantic_hash": "319d8ead20bcfa546cb9d8d790e1a1bd"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/api/__init__.py": {
+  "backend/app/api/__init__.py": {
     "mtime": 1780847030.4269557,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/api/runs.py": {
+  "backend/app/api/runs.py": {
     "mtime": 1780934644.972265,
     "ast_hash": "bc0f96bacc7ac1266a5904bb49028bef",
     "semantic_hash": "bc0f96bacc7ac1266a5904bb49028bef"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/api/strategies.py": {
+  "backend/app/api/strategies.py": {
     "mtime": 1781033181.5891016,
     "ast_hash": "630b38261668cf49ebfe10f84ca5f6f5",
     "semantic_hash": "630b38261668cf49ebfe10f84ca5f6f5"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/core/__init__.py": {
+  "backend/app/core/__init__.py": {
     "mtime": 1780847002.0673819,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/core/config.py": {
+  "backend/app/core/config.py": {
     "mtime": 1780958932.7775266,
     "ast_hash": "72f410bb750c206ce4de92c181cd2d3d",
     "semantic_hash": "72f410bb750c206ce4de92c181cd2d3d"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/data/__init__.py": {
+  "backend/app/data/__init__.py": {
     "mtime": 1780878919.632215,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/data/alpaca_client.py": {
+  "backend/app/data/alpaca_client.py": {
     "mtime": 1780879047.8966157,
     "ast_hash": "c1b0ba1d32774d3bbc50b67f8d443677",
     "semantic_hash": "c1b0ba1d32774d3bbc50b67f8d443677"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/data/as_of.py": {
+  "backend/app/data/as_of.py": {
     "mtime": 1780959846.7452786,
     "ast_hash": "4b220ee28ee2636021d0c7bf769421e9",
     "semantic_hash": "4b220ee28ee2636021d0c7bf769421e9"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/data/panel.py": {
+  "backend/app/data/panel.py": {
     "mtime": 1780934436.2390673,
     "ast_hash": "cf271a40394a03feeb09f475c48ef1fa",
     "semantic_hash": "cf271a40394a03feeb09f475c48ef1fa"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/data/types.py": {
+  "backend/app/data/types.py": {
     "mtime": 1780878965.553106,
     "ast_hash": "a1da0cdec558a6234c0b4c5e52510005",
     "semantic_hash": "a1da0cdec558a6234c0b4c5e52510005"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/db/__init__.py": {
+  "backend/app/db/__init__.py": {
     "mtime": 1780879078.5208008,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/db/base.py": {
+  "backend/app/db/base.py": {
     "mtime": 1780879081.8233538,
     "ast_hash": "763512671e43612da2725f049ba47541",
     "semantic_hash": "763512671e43612da2725f049ba47541"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/db/models.py": {
+  "backend/app/db/models.py": {
     "mtime": 1780879099.3460712,
     "ast_hash": "8ef5537abdce62fcbabfe127f2640672",
     "semantic_hash": "8ef5537abdce62fcbabfe127f2640672"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/db/session.py": {
+  "backend/app/db/session.py": {
     "mtime": 1780958922.744991,
     "ast_hash": "2a76e189e5982fc95d92a745cecb0d46",
     "semantic_hash": "2a76e189e5982fc95d92a745cecb0d46"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/__init__.py": {
+  "backend/app/engine/__init__.py": {
     "mtime": 1780880123.1824648,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/aggregator.py": {
+  "backend/app/engine/aggregator.py": {
     "mtime": 1780880153.472821,
     "ast_hash": "a5386da530960c578a635e2f3b63fc34",
     "semantic_hash": "a5386da530960c578a635e2f3b63fc34"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/cycle.py": {
+  "backend/app/engine/cycle.py": {
     "mtime": 1780934081.9213958,
     "ast_hash": "4dd1c1aa5b26f6f38c31a4646c5b3a8f",
     "semantic_hash": "4dd1c1aa5b26f6f38c31a4646c5b3a8f"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/execution.py": {
+  "backend/app/engine/execution.py": {
     "mtime": 1780934050.8553693,
     "ast_hash": "9fa9ad198f8df24f409bdae31c91edc5",
     "semantic_hash": "9fa9ad198f8df24f409bdae31c91edc5"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/ledger.py": {
+  "backend/app/engine/ledger.py": {
     "mtime": 1780934060.6370287,
     "ast_hash": "711d466b68cca303806f09290d01d0f1",
     "semantic_hash": "711d466b68cca303806f09290d01d0f1"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/metrics.py": {
+  "backend/app/engine/metrics.py": {
     "mtime": 1780934420.0355694,
     "ast_hash": "23e7f5e3eb8a47d6aa8126bf98ae610f",
     "semantic_hash": "23e7f5e3eb8a47d6aa8126bf98ae610f"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/portfolio.py": {
+  "backend/app/engine/portfolio.py": {
     "mtime": 1780934589.9387245,
     "ast_hash": "a9a4b6545574c8705d30d89f0736b64b",
     "semantic_hash": "a9a4b6545574c8705d30d89f0736b64b"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/risk_manager.py": {
+  "backend/app/engine/risk_manager.py": {
     "mtime": 1780934123.5482242,
     "ast_hash": "3259aebecd756d654273c30ca686ddcb",
     "semantic_hash": "3259aebecd756d654273c30ca686ddcb"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/engine/runner.py": {
+  "backend/app/engine/runner.py": {
     "mtime": 1780959864.714923,
     "ast_hash": "d0f59dddc07f6d765e30a309dab85b4d",
     "semantic_hash": "d0f59dddc07f6d765e30a309dab85b4d"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/main.py": {
+  "backend/app/main.py": {
     "mtime": 1780847089.5251832,
     "ast_hash": "2e030aca5ac4edc862754c9a6a84fbf6",
     "semantic_hash": "2e030aca5ac4edc862754c9a6a84fbf6"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/models/__init__.py": {
+  "backend/app/models/__init__.py": {
     "mtime": 1780847011.5588691,
     "ast_hash": "f16e6958154bcb9e0ccd3c72a0ad9d58",
     "semantic_hash": "f16e6958154bcb9e0ccd3c72a0ad9d58"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/models/schemas.py": {
+  "backend/app/models/schemas.py": {
     "mtime": 1780960995.0121868,
     "ast_hash": "9bfbd49bd77bc1dbd59b09eb5a33a2b4",
     "semantic_hash": "9bfbd49bd77bc1dbd59b09eb5a33a2b4"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/strategies/__init__.py": {
+  "backend/app/strategies/__init__.py": {
     "mtime": 1781032862.5021544,
     "ast_hash": "f83ed335c0933a16fa2ca0c1667fc516",
     "semantic_hash": "f83ed335c0933a16fa2ca0c1667fc516"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/strategies/base.py": {
+  "backend/app/strategies/base.py": {
     "mtime": 1781032789.8227522,
     "ast_hash": "4f901666bc85c144e66fb063b7941382",
     "semantic_hash": "4f901666bc85c144e66fb063b7941382"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/strategies/buy_hold.py": {
+  "backend/app/strategies/buy_hold.py": {
     "mtime": 1780879433.4691472,
     "ast_hash": "5f77f031d6b7629f4d52af1bfd176eed",
     "semantic_hash": "5f77f031d6b7629f4d52af1bfd176eed"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/strategies/generator.py": {
+  "backend/app/strategies/generator.py": {
     "mtime": 1781033340.0266764,
     "ast_hash": "47a87d68357640c7193d3b083056f985",
     "semantic_hash": "47a87d68357640c7193d3b083056f985"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/strategies/indicators.py": {
+  "backend/app/strategies/indicators.py": {
     "mtime": 1781032783.589889,
     "ast_hash": "e1ecaba3672c242c478dfa2f9f76d7f4",
     "semantic_hash": "e1ecaba3672c242c478dfa2f9f76d7f4"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/strategies/ma_crossover.py": {
+  "backend/app/strategies/ma_crossover.py": {
     "mtime": 1780879415.7702978,
     "ast_hash": "4b2b4a44c9daf7d54dac7eaf36a93fb4",
     "semantic_hash": "4b2b4a44c9daf7d54dac7eaf36a93fb4"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/strategies/nl_spec.py": {
+  "backend/app/strategies/nl_spec.py": {
     "mtime": 1781032847.4723942,
     "ast_hash": "b75c711834fd9066cb11d58c053c74b2",
     "semantic_hash": "b75c711834fd9066cb11d58c053c74b2"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/app/strategies/rsi_reversion.py": {
+  "backend/app/strategies/rsi_reversion.py": {
     "mtime": 1780879424.66852,
     "ast_hash": "2b5cb1d7b6238b67bb9899c2e2f9f870",
     "semantic_hash": "2b5cb1d7b6238b67bb9899c2e2f9f870"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/migrations/env.py": {
+  "backend/migrations/env.py": {
     "mtime": 1780879132.1070466,
     "ast_hash": "120756f81d4305cd60271be75d62e3b9",
     "semantic_hash": "120756f81d4305cd60271be75d62e3b9"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/migrations/versions/1b38377954b1_initial_schema.py": {
+  "backend/migrations/versions/1b38377954b1_initial_schema.py": {
     "mtime": 1780879140.8728516,
     "ast_hash": "d5984ae214cba7609026eca02ef04886",
     "semantic_hash": "d5984ae214cba7609026eca02ef04886"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/__init__.py": {
+  "backend/tests/__init__.py": {
     "mtime": 1780878919.632137,
     "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/conftest.py": {
+  "backend/tests/conftest.py": {
     "mtime": 1780879646.285894,
     "ast_hash": "364a8f3778a85289ceb10c0139275933",
     "semantic_hash": "364a8f3778a85289ceb10c0139275933"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/fakes.py": {
+  "backend/tests/fakes.py": {
     "mtime": 1780879639.3366318,
     "ast_hash": "445ffe16be893f3937e611ecbd07c4b8",
     "semantic_hash": "445ffe16be893f3937e611ecbd07c4b8"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_agents.py": {
+  "backend/tests/test_agents.py": {
     "mtime": 1780879673.847138,
     "ast_hash": "20418a4ada0dab333f501239a174f341",
     "semantic_hash": "20418a4ada0dab333f501239a174f341"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_agents_ollama_integration.py": {
+  "backend/tests/test_agents_ollama_integration.py": {
     "mtime": 1780879791.4085019,
     "ast_hash": "fe37765bd8c55f1b3615d9f1774de18b",
     "semantic_hash": "fe37765bd8c55f1b3615d9f1774de18b"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_as_of_view.py": {
+  "backend/tests/test_as_of_view.py": {
     "mtime": 1780878942.5754929,
     "ast_hash": "2988f97462d31f25695f6b87cbeab041",
     "semantic_hash": "2988f97462d31f25695f6b87cbeab041"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_cycle_idempotency.py": {
+  "backend/tests/test_cycle_idempotency.py": {
     "mtime": 1780880110.7497113,
     "ast_hash": "ad04f4683a4a79c3144cf445b391c6bd",
     "semantic_hash": "ad04f4683a4a79c3144cf445b391c6bd"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_db_schema.py": {
+  "backend/tests/test_db_schema.py": {
     "mtime": 1780879165.6904638,
     "ast_hash": "749fa055bd3fff9fd5872ed9e651d638",
     "semantic_hash": "749fa055bd3fff9fd5872ed9e651d638"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_engine.py": {
+  "backend/tests/test_engine.py": {
     "mtime": 1780880087.623116,
     "ast_hash": "3864f87476a8f49aca96002f3ba6de3d",
     "semantic_hash": "3864f87476a8f49aca96002f3ba6de3d"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_generator_ollama_integration.py": {
+  "backend/tests/test_generator_ollama_integration.py": {
     "mtime": 1781033203.9603982,
     "ast_hash": "e23c5d82ea910cf9e8bd399322e215c6",
     "semantic_hash": "e23c5d82ea910cf9e8bd399322e215c6"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_metrics.py": {
+  "backend/tests/test_metrics.py": {
     "mtime": 1780934400.4620183,
     "ast_hash": "d0da225b1fa2036b8592f01b00417b93",
     "semantic_hash": "d0da225b1fa2036b8592f01b00417b93"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_nl_spec.py": {
+  "backend/tests/test_nl_spec.py": {
     "mtime": 1780961234.0709567,
     "ast_hash": "e0f332808cb6199bef1e06a12ff775d4",
     "semantic_hash": "e0f332808cb6199bef1e06a12ff775d4"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_runner.py": {
+  "backend/tests/test_runner.py": {
     "mtime": 1780934463.141962,
     "ast_hash": "a30dcf8b395cfb00a4b708e87101bcff",
     "semantic_hash": "a30dcf8b395cfb00a4b708e87101bcff"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_runs_endpoints.py": {
+  "backend/tests/test_runs_endpoints.py": {
     "mtime": 1780934670.7101727,
     "ast_hash": "605bce45fe1f9936329801b9b98b70d1",
     "semantic_hash": "605bce45fe1f9936329801b9b98b70d1"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_strategies.py": {
+  "backend/tests/test_strategies.py": {
     "mtime": 1780879373.0116997,
     "ast_hash": "d59799d3d16b5cba85493cc3c22d9184",
     "semantic_hash": "d59799d3d16b5cba85493cc3c22d9184"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_strategies_endpoint.py": {
+  "backend/tests/test_strategies_endpoint.py": {
     "mtime": 1780879463.2646563,
     "ast_hash": "894be59cb66abc03c522dc874234a32a",
     "semantic_hash": "894be59cb66abc03c522dc874234a32a"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/backend/tests/test_strategy_generate.py": {
+  "backend/tests/test_strategy_generate.py": {
     "mtime": 1781033293.9046428,
     "ast_hash": "e8117f9ea1a8807b37dd16cb258f2ad3",
     "semantic_hash": "e8117f9ea1a8807b37dd16cb258f2ad3"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/next-env.d.ts": {
+  "frontend/next-env.d.ts": {
     "mtime": 1780847383.0679688,
     "ast_hash": "b5ed9dd8b4c5ba8e5ab8e6a379c15838",
     "semantic_hash": "b5ed9dd8b4c5ba8e5ab8e6a379c15838"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/next.config.mjs": {
+  "frontend/next.config.mjs": {
     "mtime": 1780847173.2837543,
     "ast_hash": "9430769833db8646880c5198dc80c450",
     "semantic_hash": "9430769833db8646880c5198dc80c450"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/package.json": {
+  "frontend/package.json": {
     "mtime": 1780934062.1401527,
     "ast_hash": "a1c7bcfe0ce5f5ec600efeccf413f56d",
     "semantic_hash": "a1c7bcfe0ce5f5ec600efeccf413f56d"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/postcss.config.mjs": {
+  "frontend/postcss.config.mjs": {
     "mtime": 1780847177.1725721,
     "ast_hash": "c56b5f3c12f777a86e2513f45daab56a",
     "semantic_hash": "c56b5f3c12f777a86e2513f45daab56a"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/app/layout.tsx": {
-    "mtime": 1780879083.5587354,
-    "ast_hash": "8fcf01ee8fcbc3fe09347b00faca9192",
-    "semantic_hash": "8fcf01ee8fcbc3fe09347b00faca9192"
+  "frontend/src/app/layout.tsx": {
+    "mtime": 1781191255.147998,
+    "ast_hash": "cfa014810ad68c203e69c0b1f50eb00d",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/app/page.tsx": {
-    "mtime": 1780879912.816211,
-    "ast_hash": "3da92d74df12ba2f240730ab5f864ea2",
-    "semantic_hash": "3da92d74df12ba2f240730ab5f864ea2"
+  "frontend/src/app/page.tsx": {
+    "mtime": 1781124428.5271268,
+    "ast_hash": "631347d1afc22ce9ff93ab9a76fbbdd9",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/app/runs/[run_id]/layout.tsx": {
-    "mtime": 1780935130.4164646,
-    "ast_hash": "2b2daf687fc1c768753e2d73b979118a",
-    "semantic_hash": "2b2daf687fc1c768753e2d73b979118a"
+  "frontend/src/app/runs/[run_id]/layout.tsx": {
+    "mtime": 1781391118.7341664,
+    "ast_hash": "e5c7340bec5aaf6f60ccee219fa7ef19",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/app/runs/[run_id]/ledger/page.tsx": {
-    "mtime": 1780934805.851619,
-    "ast_hash": "4f2efed6e5d7a1bed672728a0ac93fcd",
-    "semantic_hash": "4f2efed6e5d7a1bed672728a0ac93fcd"
+  "frontend/src/app/runs/[run_id]/ledger/page.tsx": {
+    "mtime": 1781391280.1960528,
+    "ast_hash": "ff5e5f8cba01a0810908ce99aba09205",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/app/runs/[run_id]/page.tsx": {
-    "mtime": 1780934118.3211358,
-    "ast_hash": "04e4fc8b7ccbd9d72abd0f02fb516c27",
-    "semantic_hash": "04e4fc8b7ccbd9d72abd0f02fb516c27"
+  "frontend/src/app/runs/[run_id]/page.tsx": {
+    "mtime": 1781124451.947118,
+    "ast_hash": "b1f4fe67eec5b59eea94e93771c09a53",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/app/runs/[run_id]/results/page.tsx": {
-    "mtime": 1780934392.409799,
-    "ast_hash": "585cb5d18b08b14e2d3c2551fbeee4b6",
-    "semantic_hash": "585cb5d18b08b14e2d3c2551fbeee4b6"
+  "frontend/src/app/runs/[run_id]/results/page.tsx": {
+    "mtime": 1781390648.3967493,
+    "ast_hash": "77767701f66626236051262221b08b7a",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/app/runs/new/page.tsx": {
-    "mtime": 1780879866.3240266,
-    "ast_hash": "8e8a330a255bde5c9d0e305d96421475",
-    "semantic_hash": "8e8a330a255bde5c9d0e305d96421475"
+  "frontend/src/app/runs/new/page.tsx": {
+    "mtime": 1781191212.6002147,
+    "ast_hash": "7a25f0a55c719ac91cb72c35b60c251c",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/form/SymbolsInput.tsx": {
-    "mtime": 1780879800.1245813,
-    "ast_hash": "96c956cece05a8189df8341f420d4d53",
-    "semantic_hash": "96c956cece05a8189df8341f420d4d53"
+  "frontend/src/components/form/SymbolsInput.tsx": {
+    "mtime": 1781191137.4060848,
+    "ast_hash": "38347520d4553f0ef2bb2448c526f047",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/form/fields.tsx": {
-    "mtime": 1780880050.177215,
-    "ast_hash": "11917125e816ab3e76c352b62e19d42c",
-    "semantic_hash": "11917125e816ab3e76c352b62e19d42c"
+  "frontend/src/components/form/fields.tsx": {
+    "mtime": 1781191128.2689779,
+    "ast_hash": "adc8ef52b2f19c57daa78ab22d057487",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/inspector/DecisionDetail.tsx": {
-    "mtime": 1780934988.7019074,
-    "ast_hash": "54e8e263d103a40e0f0702ef8bee0a16",
-    "semantic_hash": "54e8e263d103a40e0f0702ef8bee0a16"
+  "frontend/src/components/inspector/DecisionDetail.tsx": {
+    "mtime": 1781391291.7906013,
+    "ast_hash": "459baec425adc1898c0d0ae66e41c1a3",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/inspector/LedgerTable.tsx": {
-    "mtime": 1780935073.9107237,
-    "ast_hash": "72c022ae260aceadfd80d77477a79426",
-    "semantic_hash": "72c022ae260aceadfd80d77477a79426"
+  "frontend/src/components/inspector/LedgerTable.tsx": {
+    "mtime": 1781390586.1767519,
+    "ast_hash": "59f3ee49272d41285b084f889cbe0195",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/inspector/primitives.tsx": {
-    "mtime": 1780934658.2550824,
-    "ast_hash": "ff2e1815fa4b5336803b576c1cf1538b",
-    "semantic_hash": "ff2e1815fa4b5336803b576c1cf1538b"
+  "frontend/src/components/inspector/primitives.tsx": {
+    "mtime": 1781390990.2958152,
+    "ast_hash": "b636d70d52d878f6e3669c3a7659b904",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/results/EquityChart.tsx": {
-    "mtime": 1780934455.7585332,
-    "ast_hash": "72f93138276582a6d5c0ac99b60f439b",
-    "semantic_hash": "72f93138276582a6d5c0ac99b60f439b"
+  "frontend/src/components/results/EquityChart.tsx": {
+    "mtime": 1781390638.376809,
+    "ast_hash": "d5e6d56e2a063eda484bb913356b1132",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/results/MetricStrip.tsx": {
-    "mtime": 1780934384.936661,
-    "ast_hash": "1ad06cb7e1d69923f270e03e501f3f3e",
-    "semantic_hash": "1ad06cb7e1d69923f270e03e501f3f3e"
+  "frontend/src/components/results/MetricStrip.tsx": {
+    "mtime": 1781390654.328594,
+    "ast_hash": "4018e98308d2e45c3c766ecc34b6a42d",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/runform/NlStrategyBuilder.tsx": {
-    "mtime": 1781034154.0466456,
-    "ast_hash": "a6a2a97f81e679c024f2f697dfc0ff4f",
-    "semantic_hash": "a6a2a97f81e679c024f2f697dfc0ff4f"
+  "frontend/src/components/runform/NlStrategyBuilder.tsx": {
+    "mtime": 1781191199.0451903,
+    "ast_hash": "15894d30cbfa340a2e019e394de5374b",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/runform/RunForm.tsx": {
-    "mtime": 1781033872.2580278,
-    "ast_hash": "f86e12d91f8c3ba2172dd53741dc7ab4",
-    "semantic_hash": "f86e12d91f8c3ba2172dd53741dc7ab4"
+  "frontend/src/components/runform/RunForm.tsx": {
+    "mtime": 1781390661.3088741,
+    "ast_hash": "6e23322d5a9919cd76da3e13d95bbb7f",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/shell/AppShell.tsx": {
-    "mtime": 1780879122.9564788,
-    "ast_hash": "c32f5c57b0df4497221200a344411801",
-    "semantic_hash": "c32f5c57b0df4497221200a344411801"
+  "frontend/src/components/shell/AppShell.tsx": {
+    "mtime": 1781390271.1467257,
+    "ast_hash": "f21d2163c624713e5c66a8857aec9bc8",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/shell/Sidebar.tsx": {
-    "mtime": 1780879528.8023763,
-    "ast_hash": "aaab03b7d660e08546a58e7e5739df96",
-    "semantic_hash": "aaab03b7d660e08546a58e7e5739df96"
+  "frontend/src/components/shell/ThemeToggle.tsx": {
+    "mtime": 1781124404.4117255,
+    "ast_hash": "cdb10134c6ce63c569c4fa02689c2c39",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/shell/ThemeToggle.tsx": {
-    "mtime": 1780879534.8524976,
-    "ast_hash": "0682a27abad133b7dead1958d6fb4f1c",
-    "semantic_hash": "0682a27abad133b7dead1958d6fb4f1c"
+  "frontend/src/components/ui/StatusBadge.tsx": {
+    "mtime": 1781124412.6232436,
+    "ast_hash": "ba4da53f51c72bfb3fafff0b1b609390",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/components/ui/StatusBadge.tsx": {
-    "mtime": 1780879133.9912574,
-    "ast_hash": "48717c57e8d2861a5bf985ec7c131b01",
-    "semantic_hash": "48717c57e8d2861a5bf985ec7c131b01"
-  },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/api/client.ts": {
+  "frontend/src/lib/api/client.ts": {
     "mtime": 1781033682.3317986,
     "ast_hash": "b9415e2667090ae9f243195a58cd223a",
     "semantic_hash": "b9415e2667090ae9f243195a58cd223a"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/api/index.ts": {
+  "frontend/src/lib/api/index.ts": {
     "mtime": 1781033688.2569013,
     "ast_hash": "4288dea5a0961afe6ea77040ea7e3396",
     "semantic_hash": "4288dea5a0961afe6ea77040ea7e3396"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/api/mocks/data.ts": {
+  "frontend/src/lib/api/mocks/data.ts": {
     "mtime": 1780934988.6947768,
     "ast_hash": "4fc4cae30077d0ee194659d43215cab5",
     "semantic_hash": "4fc4cae30077d0ee194659d43215cab5"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/api/mocks/handlers.ts": {
+  "frontend/src/lib/api/mocks/handlers.ts": {
     "mtime": 1781033711.2848873,
     "ast_hash": "41a913e163645a3c06f0efdbb9bcea34",
     "semantic_hash": "41a913e163645a3c06f0efdbb9bcea34"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/api/types.ts": {
+  "frontend/src/lib/api/types.ts": {
     "mtime": 1780960935.946228,
     "ast_hash": "bd87301731ce699219941b157c0a0b5a",
     "semantic_hash": "bd87301731ce699219941b157c0a0b5a"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/format.ts": {
+  "frontend/src/lib/format.ts": {
     "mtime": 1780934073.0178823,
     "ast_hash": "f7424345828bfae8e846a11bd44724f5",
     "semantic_hash": "f7424345828bfae8e846a11bd44724f5"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/hooks.ts": {
+  "frontend/src/lib/hooks.ts": {
     "mtime": 1780934083.7771246,
     "ast_hash": "d54ac2681c4df10fb3127a51091f0d3a",
     "semantic_hash": "d54ac2681c4df10fb3127a51091f0d3a"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/ledger.ts": {
+  "frontend/src/lib/ledger.ts": {
     "mtime": 1780934685.6060052,
     "ast_hash": "e5dcc1a1b659250235bf29efa82bb782",
     "semantic_hash": "e5dcc1a1b659250235bf29efa82bb782"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/src/lib/runConfig.ts": {
+  "frontend/src/lib/runConfig.ts": {
     "mtime": 1781033764.0316904,
     "ast_hash": "4e746635c7824d3900992621a36bcf2d",
     "semantic_hash": "4e746635c7824d3900992621a36bcf2d"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/tailwind.config.ts": {
-    "mtime": 1780878892.1375551,
-    "ast_hash": "df48d2355ea152558fbc6d6f51e1eda7",
-    "semantic_hash": "df48d2355ea152558fbc6d6f51e1eda7"
+  "frontend/tailwind.config.ts": {
+    "mtime": 1781390264.2088623,
+    "ast_hash": "e88cb9a45809d317a5d1fc1be645925e",
+    "semantic_hash": ""
   },
-  "/Users/skandrigi/paperclaw/paperclaw/frontend/tsconfig.json": {
+  "frontend/tsconfig.json": {
     "mtime": 1780847170.5596752,
     "ast_hash": "bb885b0d42d0beeb5889269270182a58",
     "semantic_hash": "bb885b0d42d0beeb5889269270182a58"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/integrations/openclaw/paperclaw/scripts/paperclaw.sh": {
+  "integrations/openclaw/paperclaw/scripts/paperclaw.sh": {
     "mtime": 1781037227.080807,
     "ast_hash": "2e2ccd19928120cd8cd830ab14a75c54",
     "semantic_hash": "2e2ccd19928120cd8cd830ab14a75c54"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/contract/openapi.yaml": {
+  "contract/openapi.yaml": {
     "mtime": 1780960921.4788098,
     "ast_hash": "23cf39d6d27bbabec673227581a3d003",
     "semantic_hash": "23cf39d6d27bbabec673227581a3d003"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/docker-compose.yml": {
+  "docker-compose.yml": {
     "mtime": 1780846661.3953989,
     "ast_hash": "113df412df4306db77c7496c06cd8d3f",
     "semantic_hash": "113df412df4306db77c7496c06cd8d3f"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/redocly.yaml": {
+  "redocly.yaml": {
     "mtime": 1780846876.5961006,
     "ast_hash": "9fc41818c62bc6de026e47f53ad237c7",
     "semantic_hash": "9fc41818c62bc6de026e47f53ad237c7"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/docs/screenshots/decision-inspector.png": {
+  "docs/screenshots/decision-inspector.png": {
     "mtime": 1781101317.6186593,
     "ast_hash": "d10d5aa89994859654b23d59a70ec463",
     "semantic_hash": "d10d5aa89994859654b23d59a70ec463"
   },
-  "/Users/skandrigi/paperclaw/paperclaw/docs/screenshots/results-dashboard.png": {
+  "docs/screenshots/results-dashboard.png": {
     "mtime": 1781037517.4050684,
     "ast_hash": "0250f26127e4983312631ebf8dd65601",
     "semantic_hash": "0250f26127e4983312631ebf8dd65601"
+  },
+  "frontend/src/components/shell/Masthead.tsx": {
+    "mtime": 1781191586.328562,
+    "ast_hash": "1c8555bda0a410167a1cea4ba042cd2c",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/detail-dark.png": {
+    "mtime": 1781123725.0129385,
+    "ast_hash": "3d9d8245341e7f3695e2781680dd289e",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/detail-light.png": {
+    "mtime": 1781123725.0135067,
+    "ast_hash": "e56df294982283d78405607c4265de7b",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/inspector-after-dark.png": {
+    "mtime": 1781123233.4988136,
+    "ast_hash": "95799adf69f701f7d4836a596ddb687e",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/inspector-after-light.png": {
+    "mtime": 1781123233.4992347,
+    "ast_hash": "cba50bad59869ec09d572d95aad6375e",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/inspector-after-mobile.png": {
+    "mtime": 1781123233.4998748,
+    "ast_hash": "a96e9efe6d7fb6ee8fdb75756f8b4ed9",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/inspector-before-dark.png": {
+    "mtime": 1781123233.4969645,
+    "ast_hash": "d94ab65e76ae94c978f8c2872482cebd",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/inspector-before-light.png": {
+    "mtime": 1781123233.4977524,
+    "ast_hash": "03d6ec0b4595da13b2185aa0ff311171",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/inspector-bold-dark.png": {
+    "mtime": 1781123725.0088243,
+    "ast_hash": "840a9a6c04ebf12c07d54ccfda32fb03",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/inspector-bold-light.png": {
+    "mtime": 1781123725.0108826,
+    "ast_hash": "b7d4f7711549b430d7b241bffd40a7dd",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-casefile.png": {
+    "mtime": 1781191870.7440884,
+    "ast_hash": "3233cfb4e3c02693bcbd8a4e1da119a0",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-ledger-dark.png": {
+    "mtime": 1781191870.744813,
+    "ast_hash": "be7a8de01f5b7061837d896afe6f9a8a",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-ledger-mobile.png": {
+    "mtime": 1781191870.7453687,
+    "ast_hash": "ad93442e8a1962663dbd5c5b9956b1a2",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-ledger.png": {
+    "mtime": 1781191870.7458804,
+    "ast_hash": "08b1e206db04aa53a9c20e056d0d31d4",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-new-run-mobile.png": {
+    "mtime": 1781191870.746652,
+    "ast_hash": "3624f3145c36a7ed73adbee6d03a3f6e",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-new-run.png": {
+    "mtime": 1781191870.7474055,
+    "ast_hash": "6f90283bf4c33b745e040b9fbd9d404d",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-nl-spec.png": {
+    "mtime": 1781191870.748598,
+    "ast_hash": "ea0c47fb40b126960cfbd91b686a8133",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-results-dark.png": {
+    "mtime": 1781191870.7494166,
+    "ast_hash": "a9d77438987ffa6444ee45116b231ec0",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-results.png": {
+    "mtime": 1781191870.753062,
+    "ast_hash": "ea12a6ce672f799d58f905fd4f8da8a5",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/after-runs.png": {
+    "mtime": 1781191870.7541206,
+    "ast_hash": "c59776e6db06b6323367e721e6ef7b38",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/before-ledger.png": {
+    "mtime": 1781191870.7548285,
+    "ast_hash": "a81746892332013bdf83d2481a3349c3",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/before-new-run.png": {
+    "mtime": 1781191870.756144,
+    "ast_hash": "a146df3d4eb3a8970400381001741e8b",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/before-results.png": {
+    "mtime": 1781191870.7570903,
+    "ast_hash": "c5c96cc122bf14ffbe108da2fd5968be",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-editorial/before-runs.png": {
+    "mtime": 1781191870.7576277,
+    "ast_hash": "b1852e9c8047f247b547c1e69494100f",
+    "semantic_hash": ""
+  },
+  "docs/screenshots/decision-inspector-detail.png": {
+    "mtime": 1781101317.741076,
+    "ast_hash": "cd8d7b0fbc291d01c755f074d5335dd2",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/decisions-dark-1280x800.png": {
+    "mtime": 1781391315.9988565,
+    "ast_hash": "f14db9de4c5283084f0c171eea98d578",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/decisions-dark-1440x900.png": {
+    "mtime": 1781391313.4184253,
+    "ast_hash": "86e51a01b770d0f5c1b8f50f28f32bd8",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/decisions-light-1280x800.png": {
+    "mtime": 1781391310.4872031,
+    "ast_hash": "6109ee0043acf00ea7e05951a22272fa",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/decisions-light-1440x900.png": {
+    "mtime": 1781391308.443181,
+    "ast_hash": "42f83c9bcff3829d12cf94bf804e57e6",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/decisions-mobile-dark.png": {
+    "mtime": 1781391333.5469742,
+    "ast_hash": "a240ee475fe71b60f46bc99c75600f68",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/decisions-mobile-light.png": {
+    "mtime": 1781391330.892034,
+    "ast_hash": "bc4ac2f345ac4487823654ab5d80d3c7",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/dossier-closeup-dark.png": {
+    "mtime": 1781391083.2400908,
+    "ast_hash": "1518e051fc5706f69cc23ed7c5d04e1c",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/dossier-closeup-light.png": {
+    "mtime": 1781391080.8603399,
+    "ast_hash": "6eee0e7446b94f679b951f86b0bd9f55",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/newrun-dark.png": {
+    "mtime": 1781391328.4629045,
+    "ast_hash": "acf568746af0b7e378819097f31553b5",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/newrun-light.png": {
+    "mtime": 1781391323.4068024,
+    "ast_hash": "65a75f7a6e18614305017d6922ba425b",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/results-dark.png": {
+    "mtime": 1781391326.542454,
+    "ast_hash": "08e0d731f833689ed1d599df40b59400",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/after/results-light.png": {
+    "mtime": 1781391319.5994017,
+    "ast_hash": "8e5972b353b4530e9f179adaee9bef29",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/before/decisions-dark.png": {
+    "mtime": 1781390092.8606226,
+    "ast_hash": "eec20bada8869acd3bf07f74a66f38a5",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/before/decisions-light.png": {
+    "mtime": 1781390083.0653195,
+    "ast_hash": "d51ae49579adc2b319ce6509dd987126",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/before/decisions-mobile-light.png": {
+    "mtime": 1781390098.1609368,
+    "ast_hash": "ad93442e8a1962663dbd5c5b9956b1a2",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/before/newrun-dark.png": {
+    "mtime": 1781390096.4212036,
+    "ast_hash": "d0007c5581b8a7a01ee29398916717a4",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/before/newrun-light.png": {
+    "mtime": 1781390091.1030543,
+    "ast_hash": "f7a6ff4354601e96b1a0dbbe0d898196",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/before/results-dark.png": {
+    "mtime": 1781390094.668405,
+    "ast_hash": "faa47828163272b3e352f58d3036c15f",
+    "semantic_hash": ""
+  },
+  ".impeccable/screenshots/redesign-v2/before/results-light.png": {
+    "mtime": 1781390088.9708874,
+    "ast_hash": "df52f13342873f2ef3d71cfe5b56f6ed",
+    "semantic_hash": ""
   }
 }

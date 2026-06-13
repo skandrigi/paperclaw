@@ -33,14 +33,14 @@ export function SymbolsInput({
   return (
     <div
       className={[
-        "flex flex-wrap items-center gap-1.5 rounded border bg-raised px-2 py-2 transition-colors focus-within:border-accent focus-within:ring-1 focus-within:ring-accent",
-        invalid ? "border-sell/60" : "border-line",
+        "flex flex-wrap items-center gap-1.5 border bg-raised px-2 py-2 transition-colors focus-within:border-accent focus-within:ring-1 focus-within:ring-accent",
+        invalid ? "border-sell" : "border-line-strong",
       ].join(" ")}
     >
       {value.map((sym) => (
         <span
           key={sym}
-          className="inline-flex items-center gap-1 rounded bg-surface px-2 py-1 font-mono text-xs text-fg"
+          className="inline-flex items-center gap-1 border border-line bg-bg px-2 py-1 font-mono text-xs font-medium text-fg"
         >
           {sym}
           <button

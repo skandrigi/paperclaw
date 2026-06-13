@@ -6,10 +6,10 @@ type Metrics = components["schemas"]["BacktestMetrics"];
 type Cell = { label: string; value: string; tone?: "buy" | "sell" | "fg" };
 
 /**
- * A single bordered stat panel hairline-divided into cells — deliberately not
- * five separate cards. Hairlines come from a 1px gap over a line-colored bg, so
- * they stay clean however the grid wraps. Only direction-bearing metrics take
- * semantic color.
+ * The scoreboard: one ruled figures row under a heavy editorial rule, set
+ * large because the verdict of a backtest IS the headline. Hairlines come
+ * from a 1px gap over a line-colored bg so they stay clean when wrapping.
+ * Only direction-bearing metrics take semantic color.
  */
 export function MetricStrip({ metrics }: { metrics: Metrics }) {
   const cells: Cell[] = [
@@ -29,18 +29,18 @@ export function MetricStrip({ metrics }: { metrics: Metrics }) {
   ];
 
   return (
-    <dl className="flex flex-wrap overflow-hidden rounded border border-line">
+    <dl className="flex flex-wrap gap-px border-y-[3px] border-fg bg-line shadow-paper">
       {cells.map((c) => (
         <div
           key={c.label}
-          className="-ml-px -mt-px flex min-w-[140px] flex-1 flex-col gap-1 border-l border-t border-line px-4 py-3.5"
+          className="flex min-w-[150px] flex-1 flex-col gap-1.5 bg-bg px-4 py-4"
         >
-          <dt className="text-2xs uppercase tracking-wide text-faint">
+          <dt className="text-2xs font-bold uppercase tracking-[0.1em] text-faint">
             {c.label}
           </dt>
           <dd
             className={[
-              "font-mono text-lg tnum",
+              "font-mono text-xl font-medium tnum",
               c.tone === "buy"
                 ? "text-buy"
                 : c.tone === "sell"

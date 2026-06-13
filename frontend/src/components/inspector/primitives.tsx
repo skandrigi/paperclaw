@@ -2,6 +2,7 @@ import type { components } from "@/lib/api/types";
 
 type Stance = components["schemas"]["Stance"]; // buy | hold | sell
 type DecisionSide = components["schemas"]["DecisionSide"]; // buy | sell | hold
+type AgentOpinion = components["schemas"]["AgentOpinion"];
 
 type StanceMeta = {
   label: string;
@@ -17,7 +18,7 @@ export const STANCE: Record<Stance, StanceMeta> = {
     label: "Buy",
     text: "text-buy",
     dot: "bg-buy",
-    box: "border-buy/40",
+    box: "border-buy",
     bar: "bg-buy",
     icon: "up",
   },
@@ -25,7 +26,7 @@ export const STANCE: Record<Stance, StanceMeta> = {
     label: "Hold",
     text: "text-muted",
     dot: "bg-hold",
-    box: "border-hold/40",
+    box: "border-hold",
     bar: "bg-hold",
     icon: "flat",
   },
@@ -33,7 +34,7 @@ export const STANCE: Record<Stance, StanceMeta> = {
     label: "Sell",
     text: "text-sell",
     dot: "bg-sell",
-    box: "border-sell/40",
+    box: "border-sell",
     bar: "bg-sell",
     icon: "down",
   },
@@ -54,7 +55,7 @@ function StanceIcon({ kind }: { kind: StanceMeta["icon"] }) {
 }
 
 /**
- * Stance readout: mono small caps + direction glyph, set in the semantic
+ * Stance readout: bold small caps + direction glyph, set in the semantic
  * color. Bare for dense tables; `boxed` adds a 1px tag border for emphasis.
  */
 export function StanceChip({
@@ -70,7 +71,7 @@ export function StanceChip({
   return (
     <span
       className={[
-        "inline-flex items-center gap-1 font-mono text-2xs font-medium uppercase tracking-[0.08em]",
+        "inline-flex items-center gap-1 text-2xs font-bold uppercase tracking-[0.08em]",
         m.text,
         boxed ? `border px-1.5 py-0.5 ${m.box}` : "",
         className,
@@ -82,15 +83,20 @@ export function StanceChip({
   );
 }
 
-/** Segmented confidence meter: ten square cells, read like an instrument. */
+/**
+ * Segmented confidence gauge: ten square cells read like a charging meter.
+ * Cells light up left to right on mount (reduced motion snaps to filled).
+ */
 export function ConfidenceBar({
   value,
   stance,
   showValue = true,
+  animate = true,
 }: {
   value: number;
   stance: Stance;
   showValue?: boolean;
+  animate?: boolean;
 }) {
   const pct = Math.round(value * 100);
   const filled = Math.max(value > 0 ? 1 : 0, Math.round(value * 10));
@@ -100,16 +106,24 @@ export function ConfidenceBar({
       role="img"
       aria-label={`Confidence ${pct} percent`}
     >
-      <div className="flex h-1.5 flex-1 gap-px" aria-hidden="true">
-        {Array.from({ length: 10 }).map((_, i) => (
-          <span
-            key={i}
-            className={`min-w-0 flex-1 ${i < filled ? STANCE[stance].bar : "bg-line"}`}
-          />
-        ))}
+      <div className="flex h-2.5 flex-1 gap-px" aria-hidden="true">
+        {Array.from({ length: 10 }).map((_, i) => {
+          const on = i < filled;
+          return (
+            <span
+              key={i}
+              style={animate && on ? ({ "--cell-i": i } as React.CSSProperties) : undefined}
+              className={[
+                "min-w-0 flex-1 origin-bottom",
+                on ? STANCE[stance].bar : "bg-line",
+                animate && on ? "animate-cell" : "",
+              ].join(" ")}
+            />
+          );
+        })}
       </div>
       {showValue && (
-        <span className="w-9 shrink-0 text-right font-mono text-2xs text-muted tnum">
+        <span className="w-9 shrink-0 text-right font-mono text-2xs font-medium text-muted tnum">
           {pct}%
         </span>
       )}
@@ -118,43 +132,82 @@ export function ConfidenceBar({
 }
 
 /**
- * One stage in the decision pipeline. The pipeline is a true sequence
- * (signal -> panel -> decision -> risk -> execution), so each stage carries
- * its index in the margin, joined by a hairline rule.
+ * Consensus readout for the advisory panel: a proportional bar that draws in
+ * across buy/hold/sell, plus a tallied count and a one-word read on whether
+ * the panel agrees. Makes agreement and disagreement legible at a glance.
  */
-export function RailStage({
+export function ConsensusTally({ opinions }: { opinions: AgentOpinion[] }) {
+  const counts = { buy: 0, hold: 0, sell: 0 };
+  for (const o of opinions) counts[o.stance] += 1;
+  const total = opinions.length || 1;
+  const order: Stance[] = ["buy", "hold", "sell"];
+  const present = order.filter((s) => counts[s] > 0);
+  const top = Math.max(counts.buy, counts.hold, counts.sell);
+  const read =
+    present.length === 1 ? "Unanimous" : top === total - top ? "Split" : "Majority";
+
+  return (
+    <div className="flex items-center gap-2.5">
+      <span className="font-mono text-2xs font-bold uppercase tracking-[0.08em] text-faint">
+        {read}
+      </span>
+      <div className="flex h-2.5 w-24 overflow-hidden bg-line" aria-hidden="true">
+        <div className="animate-draw flex h-full w-full gap-px">
+          {present.map((s) => (
+            <span
+              key={s}
+              className={STANCE[s].bar}
+              style={{ width: `${(counts[s] / total) * 100}%` }}
+            />
+          ))}
+        </div>
+      </div>
+      <span className="font-mono text-2xs text-muted tnum">
+        {order
+          .filter((s) => counts[s] > 0)
+          .map((s) => `${counts[s]}${STANCE[s].label[0]}`)
+          .join(" ")}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * One labeled stage of the dossier. The decision pipeline is a true sequence
+ * (signal -> panel -> decision -> risk -> execution), so each band carries a
+ * compact two-digit index; bands settle in order on selection.
+ */
+export function Band({
   index,
   label,
   meta,
   dotClass = "bg-line-strong",
-  isLast = false,
+  className = "",
   children,
 }: {
   index: number;
   label: string;
   meta?: React.ReactNode;
   dotClass?: string;
-  isLast?: boolean;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid grid-cols-[24px_minmax(0,1fr)] gap-x-3 pb-6 last:pb-0">
-      <div className="flex flex-col items-center pt-px">
-        <span className="font-mono text-2xs text-faint tnum">
-          {String(index).padStart(2, "0")}
-        </span>
-        {!isLast && <span className="mt-2 w-px flex-1 bg-line" aria-hidden="true" />}
+    <section
+      style={{ "--band-i": index } as React.CSSProperties}
+      className={["animate-band flex min-h-0 flex-col", className].join(" ")}
+    >
+      <div className="flex items-baseline justify-between gap-2.5">
+        <h3 className="flex items-center gap-1.5 text-2xs font-bold uppercase tracking-[0.12em] text-muted">
+          <span className="font-mono text-faint tnum">
+            {String(index).padStart(2, "0")}
+          </span>
+          <span className={`h-1.5 w-1.5 shrink-0 ${dotClass}`} aria-hidden="true" />
+          {label}
+        </h3>
+        {meta && <div className="min-w-0 shrink-0">{meta}</div>}
       </div>
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1.5">
-          <h3 className="flex items-center gap-2 font-mono text-2xs font-medium uppercase tracking-[0.08em] text-muted">
-            <span className={`h-1.5 w-1.5 shrink-0 ${dotClass}`} aria-hidden="true" />
-            {label}
-          </h3>
-          {meta && <div className="shrink-0">{meta}</div>}
-        </div>
-        <div className="mt-2.5">{children}</div>
-      </div>
+      <div className="mt-2 min-h-0">{children}</div>
     </section>
   );
 }

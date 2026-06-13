@@ -17,7 +17,10 @@ node_modules/
 out/
 npm-debug.log*
 yarn-error.log*
+
+# Graphify / Impeccable
 graphify-out/cache
+.impeccable/screenshots/redesign-editorial
 
 # Build / tooling
 dist/

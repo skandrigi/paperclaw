@@ -37,10 +37,24 @@ function useToken(name: string): string {
   return val;
 }
 
+/** True unless the user asked for reduced motion; gates the curve draw-in. */
+function useMotionOk(): boolean {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const read = () => setOk(!mq.matches);
+    read();
+    mq.addEventListener("change", read);
+    return () => mq.removeEventListener("change", read);
+  }, []);
+  return ok;
+}
+
 export function EquityChart({ data }: { data: EquityPoint[] }) {
   const accent = `rgb(${useToken("--accent")})`;
   const line = `rgb(${useToken("--line")})`;
   const faint = `rgb(${useToken("--faint")})`;
+  const animate = useMotionOk();
 
   const baseline = data[0]?.equity;
   const first = data[0];
@@ -51,12 +65,12 @@ export function EquityChart({ data }: { data: EquityPoint[] }) {
       : "Equity curve.";
 
   return (
-    <div className="h-[320px] w-full" role="img" aria-label={summary}>
+    <div className="h-[360px] w-full" role="img" aria-label={summary}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 18, bottom: 0, left: 8 }}>
           <defs>
             <linearGradient id="equityFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={accent} stopOpacity={0.16} />
+              <stop offset="0%" stopColor={accent} stopOpacity={0.14} />
               <stop offset="100%" stopColor={accent} stopOpacity={0} />
             </linearGradient>
           </defs>
@@ -95,11 +109,13 @@ export function EquityChart({ data }: { data: EquityPoint[] }) {
             type="monotone"
             dataKey="equity"
             stroke={accent}
-            strokeWidth={1.75}
+            strokeWidth={2.25}
             fill="url(#equityFill)"
             dot={false}
             activeDot={{ r: 3, fill: accent, stroke: "none" }}
-            isAnimationActive={false}
+            isAnimationActive={animate}
+            animationDuration={900}
+            animationEasing="ease-out"
           />
         </AreaChart>
       </ResponsiveContainer>
@@ -118,7 +134,7 @@ function EquityTooltip({
 }) {
   if (!active || !payload?.length || !label) return null;
   return (
-    <div className="rounded border border-line-strong bg-surface px-3 py-2 shadow-lg">
+    <div className="border border-fg bg-raised px-3 py-2 shadow-[3px_3px_0_0_rgb(var(--fg)/0.15)]">
       <div className="font-mono text-2xs text-faint">{longDate(label)}</div>
       <div className="mt-0.5 font-mono text-sm text-fg tnum">
         {money(payload[0].value)}

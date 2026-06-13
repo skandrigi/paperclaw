@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
-import {
-  IBM_Plex_Mono,
-  Schibsted_Grotesk,
-  Source_Serif_4,
-} from "next/font/google";
+import { Archivo, Newsreader, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/shell/AppShell";
 
-// Three voices: grotesque for chrome, serif for agent reasoning, mono for data.
-const sans = Schibsted_Grotesk({
+// Three voices: grotesque for chrome and labels, serif for headlines and
+// agent testimony, mono for measurements.
+const sans = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const serif = Source_Serif_4({
+const serif = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
+  // This Next version has no fallback metrics for Newsreader; Georgia from
+  // the font stack covers the swap window instead.
+  adjustFontFallback: false,
 });
 
-const mono = IBM_Plex_Mono({
+const mono = Spline_Sans_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-mono",
   display: "swap",
 });
@@ -35,8 +35,9 @@ export const metadata: Metadata = {
   description: "Multi-agent paper-trading backtest simulator",
 };
 
-// Set the theme class before first paint to avoid a flash. Default: dark.
-const themeScript = `(function(){try{var t=localStorage.getItem('paperclaw-theme');var m=(t==='light'||t==='dark')?t:'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(m);}catch(e){document.documentElement.classList.add('dark');}})();`;
+// Set the theme class before first paint to avoid a flash.
+// Default: light (the paper edition); dark is the evening edition.
+const themeScript = `(function(){try{var t=localStorage.getItem('paperclaw-theme');var m=(t==='light'||t==='dark')?t:'light';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(m);}catch(e){document.documentElement.classList.add('light');}})();`;
 
 export default function RootLayout({
   children,
@@ -46,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable} ${mono.variable} dark`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} light`}
       suppressHydrationWarning
     >
       <head>

@@ -11,7 +11,7 @@ export default function RunOverviewPage() {
   if (!run) return <p className="text-sm text-faint">Loading…</p>;
 
   return (
-    <dl className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
+    <dl className="grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2">
       <Row label="Window">
         <span className="font-mono text-sm text-fg">
           {run.start_date} → {run.end_date}
@@ -23,11 +23,11 @@ export default function RunOverviewPage() {
         </span>
       </Row>
       <Row label="Strategy">
-        <span className="text-sm text-fg">{run.strategy.type}</span>
+        <span className="text-sm font-medium text-fg">{run.strategy.type}</span>
         <ParamList params={run.strategy.params} />
       </Row>
       <Row label="Aggregator">
-        <span className="text-sm text-fg">{run.aggregator.type}</span>
+        <span className="text-sm font-medium text-fg">{run.aggregator.type}</span>
         {run.aggregator.weights && <ParamList params={run.aggregator.weights} />}
       </Row>
       <Row label="Universe">
@@ -35,7 +35,7 @@ export default function RunOverviewPage() {
           {run.universe.map((s) => (
             <span
               key={s}
-              className="rounded bg-surface px-1.5 py-0.5 font-mono text-2xs text-muted"
+              className="border border-line bg-surface px-1.5 py-0.5 font-mono text-2xs text-muted"
             >
               {s}
             </span>
@@ -47,7 +47,7 @@ export default function RunOverviewPage() {
           {run.advisors_enabled.map((a) => (
             <span
               key={a}
-              className="rounded bg-accent/10 px-1.5 py-0.5 text-2xs text-accent"
+              className="bg-signal/20 px-1.5 py-0.5 text-2xs font-bold uppercase tracking-[0.06em] text-accent"
             >
               {a}
             </span>
@@ -67,8 +67,10 @@ export default function RunOverviewPage() {
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <dt className="text-2xs uppercase tracking-wide text-faint">{label}</dt>
+    <div className="flex flex-col gap-2 border-t border-line pt-2.5">
+      <dt className="text-2xs font-bold uppercase tracking-[0.1em] text-faint">
+        {label}
+      </dt>
       <dd className="flex flex-col gap-1.5">{children}</dd>
     </div>
   );

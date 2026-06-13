@@ -70,7 +70,7 @@ export default function LedgerPage() {
 
   if (error) {
     return (
-      <p className="border border-sell/30 bg-sell/5 px-4 py-3 text-sm text-sell">
+      <p className="border-2 border-sell bg-sell/5 px-4 py-3 text-sm font-medium text-sell">
         Failed to load decisions: {error}
       </p>
     );
@@ -82,8 +82,10 @@ export default function LedgerPage() {
 
   if (all.length === 0) {
     return (
-      <div className="border border-dashed border-line px-4 py-16 text-center">
-        <p className="text-sm text-muted">No decisions recorded yet.</p>
+      <div className="border border-dashed border-line-strong px-4 py-16 text-center">
+        <p className="font-serif text-md italic text-muted">
+          No decisions recorded yet.
+        </p>
         <p className="mt-1 text-xs text-faint">
           The ledger fills once the backtest completes.
         </p>
@@ -92,13 +94,13 @@ export default function LedgerPage() {
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Filter toolbar: one ruled instrument strip. */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 border-y border-line py-2.5">
+    <div className="flex flex-col gap-3 pb-4 xl:h-full xl:min-h-0 xl:pb-0">
+      {/* Filter toolbar: the edition bar. */}
+      <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2.5 border-y border-line py-2">
         <div className="flex items-center gap-2.5">
           <label
             htmlFor="filter-symbol"
-            className="font-mono text-2xs uppercase tracking-[0.08em] text-muted"
+            className="text-2xs font-bold uppercase tracking-[0.1em] text-muted"
           >
             Symbol
           </label>
@@ -117,7 +119,7 @@ export default function LedgerPage() {
         <div className="flex items-center gap-2.5">
           <label
             htmlFor="filter-date"
-            className="font-mono text-2xs uppercase tracking-[0.08em] text-muted"
+            className="text-2xs font-bold uppercase tracking-[0.1em] text-muted"
           >
             Date
           </label>
@@ -141,36 +143,44 @@ export default function LedgerPage() {
                 setSymbol("");
                 setDate("");
               }}
-              className="text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+              className="text-xs font-semibold text-muted underline decoration-line-strong decoration-2 underline-offset-4 transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Clear filters
             </button>
           )}
-          <span className="font-mono text-2xs uppercase tracking-[0.08em] text-muted tnum">
+          <span className="text-2xs font-bold uppercase tracking-[0.1em] text-muted tnum">
             {entries.length} {entries.length === 1 ? "decision" : "decisions"}
           </span>
         </div>
       </div>
 
-      {/* Master / detail: open broadsheet table, ruled off from the instrument panel. */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(360px,420px)] lg:gap-0">
-        <div className="min-w-0 lg:pr-7">
+      {/*
+        Master / detail. Below xl the ledger and dossier stack and the page
+        scrolls. From xl up the work area is pinned to the viewport: the ledger
+        scrolls inside its own column, the dossier fills the height beside it,
+        and the page itself does not scroll (the one-screen guarantee).
+      */}
+      <div className="flex flex-col gap-6 xl:grid xl:min-h-0 xl:flex-1 xl:grid-cols-[minmax(0,1fr)_640px] xl:gap-0">
+        <div className="min-w-0 xl:min-h-0 xl:overflow-y-auto xl:pr-6">
           <LedgerTable
             entries={entries}
             selectedKey={selectedKey}
             onSelect={(e) => setSelectedKey(entryKey(e))}
           />
         </div>
-        <div className="lg:border-l lg:border-line lg:pl-7">
-          <div className="lg:sticky lg:top-6">
-            {selected ? (
+        <div className="min-h-0 xl:border-l xl:border-line xl:pl-6">
+          {selected ? (
+            // Keyed by entry so the new case file settles onto the page.
+            <div key={selectedKey} className="animate-settle xl:h-full">
               <DecisionDetail entry={selected} />
-            ) : (
-              <div className="border border-dashed border-line px-4 py-16 text-center text-sm text-muted">
+            </div>
+          ) : (
+            <div className="flex h-full items-center justify-center border border-dashed border-line-strong px-4 py-16 text-center">
+              <p className="font-serif text-md italic text-muted">
                 Select a decision to inspect its chain.
-              </div>
-            )}
-          </div>
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </div>

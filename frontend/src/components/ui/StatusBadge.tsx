@@ -12,7 +12,7 @@ const STYLES: Record<Status, { dot: string; text: string; label: string }> = {
 export function StatusBadge({ status }: { status: Status }) {
   const s = STYLES[status];
   return (
-    <span className="inline-flex items-center gap-1.5 font-mono text-2xs font-medium uppercase tracking-[0.08em]">
+    <span className="inline-flex items-center gap-1.5 text-2xs font-bold uppercase tracking-[0.1em]">
       <span className={`h-1.5 w-1.5 ${s.dot}`} aria-hidden="true" />
       <span className={s.text}>{s.label}</span>
     </span>

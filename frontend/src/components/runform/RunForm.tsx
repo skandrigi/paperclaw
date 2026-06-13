@@ -358,9 +358,9 @@ export function RunForm({ strategies }: { strategies: StrategyInfo[] }) {
       </Section>
 
       {/* Submit bar */}
-      <div className="flex flex-col gap-3 border-t border-line pt-5">
+      <div className="flex flex-col gap-3 border-t-2 border-fg pt-5">
         {submitError && (
-          <p className="rounded border border-sell/30 bg-sell/5 px-3 py-2 text-sm text-sell">
+          <p className="border-2 border-sell bg-sell/5 px-3 py-2 text-sm font-medium text-sell">
             Couldn’t create run: {submitError}
           </p>
         )}
@@ -373,14 +373,14 @@ export function RunForm({ strategies }: { strategies: StrategyInfo[] }) {
           <button
             type="submit"
             disabled={!value || submitting}
-            className="inline-flex items-center gap-2 rounded bg-accent px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-2 bg-signal px-5 py-2.5 text-sm font-bold uppercase tracking-[0.04em] text-on-signal shadow-tooltip transition-all hover:opacity-90 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             {submitting ? "Creating…" : "Create run"}
           </button>
           <button
             type="button"
             onClick={() => router.push("/")}
-            className="rounded px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
+            className="px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Cancel
           </button>
@@ -390,6 +390,7 @@ export function RunForm({ strategies }: { strategies: StrategyInfo[] }) {
   );
 }
 
+/** Ruled form section: serif title in the margin column, like a spec sheet. */
 function Section({
   title,
   desc,
@@ -400,9 +401,9 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid grid-cols-1 gap-x-10 gap-y-4 lg:grid-cols-[200px_1fr]">
+    <section className="grid grid-cols-1 gap-x-10 gap-y-4 border-t border-line pt-5 lg:grid-cols-[200px_1fr]">
       <div>
-        <h2 className="text-sm font-semibold text-fg">{title}</h2>
+        <h2 className="font-serif text-lg font-semibold text-fg">{title}</h2>
         <p className="mt-1 text-xs leading-relaxed text-muted">{desc}</p>
       </div>
       <div>{children}</div>
