@@ -6,6 +6,8 @@
 
 ## Why
 
+I built Paperclaw to see whether AI agents make better stock trades when they debate each other or when they just go with the consensus.
+
 Letting a probabilistic model make final financial decisions is a failure mode, not a feature. Paperclaw is built around that constraint: the LLM agents are **advisory-only** and never have unilateral authority to execute a trade. Every proposal passes through a rule-based risk layer with veto power before the simulated broker ever sees it.
 
 It's also **local-first**: all inference runs on your machine via [Ollama](https://ollama.com) using `qwen2.5:1.5b` — no API keys for the LLM layer, no per-call costs, no external rate limits while looping over thousands of simulated trading days. The tradeoff (a 1.5B model is far weaker than a frontier model) is deliberate: the system compensates with *structure* — agent decomposition plus a deterministic gate — instead of raw model intelligence.
